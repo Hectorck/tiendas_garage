@@ -119,7 +119,7 @@ const WhatsAppFloatingButton: React.FC<WhatsAppFloatingButtonProps> = ({ phoneNu
         href={whatsappUrl}
         target="_blank"
         rel="noreferrer"
-        aria-label="WhatsApp MillyStore"
+        aria-label="WhatsApp Tiendas Garage Elite"
         className="wa-float"
       >
         <div className="wa-wrap">

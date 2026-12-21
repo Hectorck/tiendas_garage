@@ -204,43 +204,43 @@ export default function SlugPageClient({ initialProducto, initialBlog }: { initi
   if (contentType === 'blog' && blog) {
     const blogUrl = blog.slug ? `/${blog.slug}` : `/blogs/${blog.id}`;
     const blogImage = blog.blocks?.find(b => b.type === "image")?.type === "image" ? blog.blocks.find(b => b.type === "image")?.url : "/og-image.jpg";
-    const blogDescription = blog.description || `Lee el artículo "${blog.title}" en el blog de MILLY STORE.`;
+    const blogDescription = blog.description || `Lee el artículo "${blog.title}" en el blog de Tiendas Garage Elite.`;
 
     const structuredData = {
       "@context": "https://schema.org",
       "@type": "Article",
       "headline": blog.title,
       "description": blogDescription,
-      "image": blogImage.startsWith("http") ? blogImage : `https://www.millystore.com.ec${blogImage}`,
+      "image": blogImage.startsWith("http") ? blogImage : `https://tiendasgarageelite.com${blogImage}`,
       "author": {
         "@type": "Organization",
-        "name": "MILLY STORE"
+        "name": "Tiendas Garage Elite"
       },
       "publisher": {
         "@type": "Organization",
-        "name": "MILLY STORE",
+        "name": "Tiendas Garage Elite",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://www.millystore.com.ec/logo.png"
+          "url": "https://tiendasgarageelite.com/logo.png"
         }
       },
       "datePublished": blog.createdAt ? new Date(blog.createdAt).toISOString() : new Date().toISOString(),
       "dateModified": blog.updatedAt ? new Date(blog.updatedAt).toISOString() : new Date().toISOString(),
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": `https://www.millystore.com.ec${blogUrl}`
+        "@id": `https://tiendasgarageelite.com${blogUrl}`
       }
     };
 
     return (
       <>
         <SEO
-          title={`${blog.title} | MILLY STORE Blog`}
+          title={`${blog.title} | Tiendas Garage Elite Blog`}
           description={blogDescription}
           image={blogImage}
           url={blogUrl}
           type="article"
-          keywords={[blog.title, "blog moda", "consejos estilo", "MILLY STORE", "moda europea"].filter(Boolean)}
+          keywords={[blog.title, "blog moda", "consejos estilo", "Tiendas Garage Elite", "moda online"].filter(Boolean)}
           structuredData={structuredData}
         />
         <div
@@ -263,7 +263,7 @@ export default function SlugPageClient({ initialProducto, initialBlog }: { initi
   if (contentType === 'product' && producto) {
     const productUrl = producto.slug ? `/${producto.slug}` : `/product-detail?id=${producto.id}`;
     const productImage = producto.imagenes?.[0] || producto.imagen || "/og-image.jpg";
-    const productDescription = producto.descripcion || `Compra ${producto.nombre} en MILLY STORE. Moda europea de calidad con envíos a todo Ecuador.`;
+    const productDescription = producto.descripcion || `Compra ${producto.nombre} en Tiendas Garage Elite. Moda de calidad con envíos a todo Ecuador.`;
     const productPrice = producto.precio ? `$${producto.precio}` : "";
     const productCategory = producto.categoria || "";
 
@@ -272,21 +272,21 @@ export default function SlugPageClient({ initialProducto, initialBlog }: { initi
       "@type": "Product",
       "name": producto.nombre,
       "description": productDescription,
-      "image": productImage.startsWith("http") ? productImage : `https://www.millystore.com.ec${productImage}`,
+      "image": productImage.startsWith("http") ? productImage : `https://tiendasgarageelite.com${productImage}`,
       "sku": producto.sku || producto.id,
       "brand": {
         "@type": "Brand",
-        "name": "MILLY STORE"
+        "name": "Tiendas Garage Elite"
       },
       "offers": {
         "@type": "Offer",
-        "url": `https://www.millystore.com.ec${productUrl}`,
+        "url": `https://tiendasgarageelite.com${productUrl}`,
         "priceCurrency": "USD",
         "price": producto.precio || 0,
         "availability": "https://schema.org/InStock",
         "seller": {
           "@type": "Organization",
-          "name": "MILLY STORE"
+          "name": "Tiendas Garage Elite"
         }
       },
       ...(producto.stock && {
@@ -303,12 +303,12 @@ export default function SlugPageClient({ initialProducto, initialBlog }: { initi
     return (
       <>
         <SEO
-          title={`${producto.nombre} | MILLY STORE`}
+          title={`${producto.nombre} | Tiendas Garage Elite`}
           description={productDescription}
           image={productImage}
           url={productUrl}
           type="product"
-          keywords={[producto.nombre, "ropa online", "moda", "MILLY STORE", productCategory].filter(Boolean)}
+          keywords={[producto.nombre, "ropa online", "moda", "Tiendas Garage Elite", productCategory].filter(Boolean)}
           structuredData={structuredData}
         />
         <ProductDetailContent producto={producto} relacionados={relacionados} reviews={reviews} atributos={atributos} />
@@ -400,6 +400,12 @@ const ProductDetailContent = memo(function ProductDetailContent({ producto, rela
     precioPromocional: variantPromoPrice > 0 && variantPromoPrice < basePrice ? variantPromoPrice : undefined,
     descuento: hasVariations && variationAttributeIds.length > 0 && variationAttributeIds.every(attrId => selectedVariations[attrId]) ? undefined : producto.descuento,
   });
+
+  // Precio afiliado: usar precioAfiliado del producto si existe
+  const precioAfiliado = (producto as any)?.precioAfiliado && Number((producto as any).precioAfiliado) > 0
+    ? Number((producto as any).precioAfiliado)
+    : finalPrice;
+  const tienePrecioAfiliado = precioAfiliado < finalPrice;
 
   const avgRating = reviews.length > 0
     ? reviews.reduce((a, b) => a + b.rating, 0) / reviews.length
@@ -620,6 +626,14 @@ const ProductDetailContent = memo(function ProductDetailContent({ producto, rela
                 ${finalPrice.toFixed(2)}
               </span>
             </div>
+
+            {tienePrecioAfiliado && (
+              <div className="flex items-baseline gap-3 flex-wrap mt-1">
+                <span style={{ color: "var(--primary)", fontWeight: "600" }} className="text-lg">
+                  Afiliado: ${precioAfiliado.toFixed(2)}
+                </span>
+              </div>
+            )}
 
             {hasVariations && variationAttributeIds.length > 0 && (
               <VariationsManager

@@ -68,10 +68,10 @@ const IconTruck = () => (
 
 /* ---------------- Datos del negocio ---------------- */
 
-const WHATSAPP_NUMBER = "593985840543"; // solo números, con código de país, sin '+' ni espacios
-const WHATSAPP_DISPLAY = "0985840543"; // como se muestra al usuario
-const INSTAGRAM_URL = "https://www.instagram.com/milly.store_ec/";
-const TIKTOK_URL = "https://www.tiktok.com/@milly.store_ec";
+const WHATSAPP_NUMBER = "59389190077"; // solo números, con código de país, sin '+' ni espacios
+const WHATSAPP_DISPLAY = "0989190077"; // como se muestra al usuario
+const INSTAGRAM_URL = "https://www.instagram.com/tiendasgarageelite/";
+const TIKTOK_URL = "https://www.tiktok.com/@tiendasgarageelite";
 const DEV_INSTAGRAM_URL = "https://www.instagram.com/hector.cobena/";
 
 const socialLinks = [
@@ -85,18 +85,9 @@ const helpLinks = [
   { href: "/contactanos", label: "Contacto" },
 ];
 
-const policyLinks = [
-  { href: "/politicas/privacidad", label: "Política de privacidad" },
-  { href: "/politicas/terminos-y-condiciones", label: "Términos y condiciones" },
-  { href: "/politicas/politicasEnvio", label: "Política de envíos" },
-];
+const policyLinks = [];
 
-const trustItems = [
-  { Icon: IconShield, title: "Ropa de calidad", text: "Moda europea original" },
-  { Icon: IconPlane, title: "Moda europea", text: "Últimas tendencias" },
-  { Icon: IconTruck, title: "Envíos inmediatos", text: "A todo Ecuador" },
-  { Icon: () => <IconWhatsApp size={22} />, title: "Atención por WhatsApp", text: "Te asesoramos al instante" },
-];
+const trustItems = [];
 
 /* ---------------- Componente ---------------- */
 
@@ -124,31 +115,38 @@ const Footer: React.FC = React.memo(() => {
         <div className={styles.ftGlowRight} aria-hidden="true" />
 
         <div className={styles.ftContainer}>
-          {/* Franja de confianza */}
-          <ul className={styles.ftTrust}>
-            {trustItems.map(({ Icon, title, text }) => (
-              <li key={title} className={styles.ftTrustItem}>
-                <span className={styles.ftTrustIcon}>
-                  <Icon />
-                </span>
-                <span className={styles.ftTrustCopy}>
-                  <strong>{title}</strong>
-                  <span>{text}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
+          {/* CTA de Afiliación */}
+          <div className={styles.ftAffiliateCta}>
+            <a
+              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Quiero afiliarme, ayudame con los pasos")}`}
+              target="_blank"
+              rel="noreferrer"
+              className={styles.ftAffiliateButton}
+              onClick={track}
+            >
+              <IconWhatsApp size={28} />
+              AFÍLIATE GRATIS
+            </a>
+            <div className={styles.ftAffiliateContent}>
+              <h3 className={styles.ftAffiliateTitle}>
+                Afíliate y obtén precios exclusivos
+              </h3>
+              <p className={styles.ftAffiliateText}>
+                Únete a nuestra comunidad y disfruta de descuentos especiales en todos nuestros productos.
+              </p>
+            </div>
+          </div>
 
           {/* Cuerpo principal */}
           <div className={styles.ftMain}>
             {/* Marca */}
             <div className={styles.ftIntro}>
               <h2 className={styles.ftBrand}>
-                MILLY
-                <span className={styles.ftBrandSub}>STORE</span>
+                TIENDAS
+                <span className={styles.ftBrandSub}>GARAGE ELITE</span>
               </h2>
               <p className={styles.ftIntroText}>
-                Moda europea para mujeres, hombres y niños. Envíos inmediatos a todo
+                Tienda de ropa y moda para mujeres, hombres y niños. Envíos a todo
                 Ecuador. Encuentra las últimas tendencias de moda sin salir de casa.
               </p>
 
@@ -196,20 +194,6 @@ const Footer: React.FC = React.memo(() => {
               </ul>
             </nav>
 
-            {/* Políticas */}
-            <nav className={styles.ftCol} aria-label="Políticas">
-              <h3 className={styles.ftColTitle}>Políticas</h3>
-              <ul className={styles.ftList}>
-                {policyLinks.map(({ href, label }) => (
-                  <li key={label}>
-                    <Link href={href} className={styles.ftLink} onClick={track}>
-                      {label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
             {/* Contacto */}
             <div className={styles.ftCol}>
               <h3 className={styles.ftColTitle}>Contáctanos</h3>
@@ -229,11 +213,33 @@ const Footer: React.FC = React.memo(() => {
                   </a>
                 </li>
                 <li>
+                  <a
+                    href="https://maps.app.goo.gl/WSBabEDEQ5EiKLWB7"
+                    target="_blank"
+                    rel="noreferrer"
+                    className={styles.ftContactItem}
+                    onClick={track}
+                  >
+                    <span className={styles.ftContactIcon}>
+                      <IconStore />
+                    </span>
+                    <span>Ver ubicación</span>
+                  </a>
+                </li>
+                <li>
                   <span className={styles.ftContactItem}>
                     <span className={styles.ftContactIcon}>
                       <IconStore />
                     </span>
-                    <span>Tienda 100% online.</span>
+                    <span>Muchelote 1, 3era Etapa Mz 24-41 villa 30, Guayaquil</span>
+                  </span>
+                </li>
+                <li>
+                  <span className={styles.ftContactItem}>
+                    <span className={styles.ftContactIcon}>
+                      <IconStore />
+                    </span>
+                    <span>Horario: 10am - 11pm (Lun-Dom)</span>
                   </span>
                 </li>
               </ul>
@@ -245,7 +251,7 @@ const Footer: React.FC = React.memo(() => {
           {/* Copyright + créditos */}
           <div className={styles.ftCopyRow}>
             <p className={styles.ftCopyText}>
-              © {new Date().getFullYear()} MILLY STORE. Todos los derechos reservados.
+              © {new Date().getFullYear()} Tiendas Garage Elite. Todos los derechos reservados.
             </p>
             <div className={styles.ftCopyRight}>
               <div className={styles.ftBadge}>
@@ -254,11 +260,11 @@ const Footer: React.FC = React.memo(() => {
               </div>
                 <a
                   itemProp="url"
-                  href="https://www.nexelworks.com/proyectos/pagina-web-millystore"
+                  href="https://www.nexelworks.com/proyectos/pagina-web-tiendasgarageelite"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.devLink}
-                  title= "Tienda virtual Milly Store desarrollada por Nexel"
+                  title= "Tienda virtual Tiendas Garage Elite desarrollada por Nexel"
                   onClick={track}
                 >
               Desarrollado por Nexel
@@ -272,7 +278,7 @@ const Footer: React.FC = React.memo(() => {
       {showWhatsAppFloating && (
         <WhatsAppFloatingButton
           phoneNumber={WHATSAPP_NUMBER}
-          message="Hola, quiero información sobre MILLY STORE"
+          message="Hola, quiero información sobre Tiendas Garage Elite"
         />
       )}
     </>

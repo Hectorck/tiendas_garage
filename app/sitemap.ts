@@ -10,7 +10,7 @@ try {
   console.log('Firebase Admin init (sitemap):', error);
 }
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.millystore.com.ec';
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://tiendasgarageelite.com';
 
 // Convierte timestamps de Firestore (Timestamp, {_seconds}, ms, Date, string) a Date válido
 function toLastModified(value: any): Date {

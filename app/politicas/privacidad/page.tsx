@@ -8,7 +8,7 @@ const sections = [
   {
     number: "01",
     title: "Responsable del Tratamiento de Datos",
-    body: "MillyStore. Tienda online de moda europea. Domiciliada en Ecuador. WhatsApp: 0985840543.",
+    body: "Tiendas Garage Elite. Tienda online de ropa. Domiciliada en Ecuador. WhatsApp: 0989190077.",
   },
   {
     number: "02",
@@ -430,7 +430,7 @@ const PoliticaPrivacidad: React.FC = () => {
               POLÍTICA DE<br /><span>PRIVACIDAD</span>
             </h1>
             <p className="pp-subtitle">
-              En MillyStore protegemos tu información personal. Aquí te explicamos con transparencia cómo recopilamos y usamos tus datos.
+              En Tiendas Garage Elite protegemos tu información personal. Aquí te explicamos con transparencia cómo recopilamos y usamos tus datos.
             </p>
             <p className="pp-date">Última actualización: 01 de Octubre de 2026</p>
             <div className="pp-divider" />
@@ -460,7 +460,7 @@ const PoliticaPrivacidad: React.FC = () => {
                     <p className="pp-contact-desc">
                       Escríbenos para cualquier consulta sobre privacidad o ejercer tus derechos ARCO.
                     </p>
-                    <a href="https://wa.me/593985840543" target="_blank" rel="noreferrer" className="pp-btn">
+                    <a href="https://wa.me/59389190077" target="_blank" rel="noreferrer" className="pp-btn">
                       0985840543
                     </a>
                   </div>
@@ -488,12 +488,12 @@ const PoliticaPrivacidad: React.FC = () => {
 
           {/* CONSENT NOTE */}
           <div className="pp-consent">
-            Al usar <strong>MillyStore</strong> y marcar la casilla <strong>"Acepto la Política de Privacidad"</strong> en el checkout, confirmas que leíste y estás de acuerdo con este documento. Conforme a la <strong>Ley Orgánica de Protección de Datos Personales de Ecuador</strong>.
+            Al usar <strong>Tiendas Garage Elite</strong> y marcar la casilla <strong>"Acepto la Política de Privacidad"</strong> en el checkout, confirmas que leíste y estás de acuerdo con este documento. Conforme a la <strong>Ley Orgánica de Protección de Datos Personales de Ecuador</strong>.
           </div>
 
           {/* FOOTER */}
           <div className="pp-footer">
-            <p>Gracias por confiar en MillyStore. Tu privacidad es lo primero.</p>
+            <p>Gracias por confiar en Tiendas Garage Elite. Tu privacidad es lo primero.</p>
             <Link href="/">← Volver al inicio</Link>
           </div>
         </div>

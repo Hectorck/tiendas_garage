@@ -6,26 +6,26 @@ import OfertasClient from "./OfertasClient";
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const title = `Ofertas Especiales | MILLY STORE - Moda Europea Online`;
-  const description = `Descubre nuestras ofertas especiales en ropa y moda europea. Descuentos exclusivos en vestidos, tops, pantalones y más con envíos inmediatos a todo Ecuador.`;
+  const title = `Ofertas Especiales | Tiendas Garage Elite - Moda Online`;
+  const description = `Descubre nuestras ofertas especiales en ropa y moda. Descuentos exclusivos en vestidos, tops, pantalones y más con envíos a todo Ecuador.`;
 
   return {
     title,
     description,
-    keywords: ["ofertas", "descuentos", "ropa en oferta", "moda europea", "comprar ropa", "tienda online", "MILLY STORE", "envíos Ecuador"],
+    keywords: ["ofertas", "descuentos", "ropa en oferta", "moda online", "comprar ropa", "tienda online", "Tiendas Garage Elite", "envíos Ecuador"],
     openGraph: {
       title,
       description,
-      url: `https://www.millystore.com.ec/ofertas`,
+      url: `https://tiendasgarageelite.com/ofertas`,
       type: "website",
-      siteName: "MILLY STORE",
+      siteName: "Tiendas Garage Elite",
       locale: "es_EC",
       images: [
         {
-          url: "https://www.millystore.com.ec/og-image.jpg",
+          url: "https://tiendasgarageelite.com/og-image.jpg",
           width: 1200,
           height: 630,
-          alt: "MILLY STORE - Ofertas Especiales",
+          alt: "Tiendas Garage Elite - Ofertas Especiales",
         },
       ],
     },
@@ -33,10 +33,10 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title,
       description,
-      images: ["https://www.millystore.com.ec/twitter-image.jpg"],
+      images: ["https://tiendasgarageelite.com/twitter-image.jpg"],
     },
     alternates: {
-      canonical: `https://www.millystore.com.ec/ofertas`,
+      canonical: `https://tiendasgarageelite.com/ofertas`,
     },
   };
 }

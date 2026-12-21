@@ -14,7 +14,6 @@ import {
 import { obtenerProductos } from "../lib/productos-db";
 import { useUser } from "../context/UserContext";
 import { productMatches } from "../lib/search-utils";
-import ThemeToggle from "./ThemeToggle";
 import { themeManager } from "./themeManager";
 
 // ─────────────────────────────────────────────
@@ -287,20 +286,19 @@ export const Navbar = () => {
   const links = [
     { href: "/", label: "Inicio" },
     { href: "/productos", label: "Ver Catalogo" },
-    { href: "/ofertas", label: "Ofertas" },
     { href: "/blogs", label: "Blogs" },
   ];
 
   const infoSliderItems = [
     "🌐 Tienda Online - NO LOCAL 🏢❌",
-    "👗 Moda europea para mujer, hombre y niños",
-    "🚚 Envíos inmediatos a todo Ecuador",
-    "📲 Whatsapp 0985840543",
+    "👗 Moda para mujer, hombre y niños",
+    "🚚 Envíos rápidos a todo Ecuador",
+    "📲 Whatsapp 0989190077",
   ];
 
   // Logo paths - AGREGA TUS LOGOS AQUÍ
-  const logoDark = "/milly_dark.png"; // Logo para modo oscuro
-  const logoLight = "/milly_light.png"; // Logo para modo claro
+  const logoDark = "/logo_tge.jpeg"; // Logo para modo oscuro
+  const logoLight = "/logo_tge.jpeg"; // Logo para modo claro
   const logoSrc = theme === "light" ? logoLight : logoDark;
 
   const handleSearch = () => {
@@ -477,7 +475,7 @@ return (
             >
               <Image
                 src={logoSrc}
-                alt="MILLY STORE"
+                alt="Tiendas Garage Elite"
                 width={180}
                 height={48}
                 className="h-16 w-auto"
@@ -594,7 +592,6 @@ return (
                 </div>
               )}
             </div>
-            <ThemeToggle />
             <div className="relative flex flex-col items-center">
               <a
                 href={user ? "/admin/cart" : "/cart"}

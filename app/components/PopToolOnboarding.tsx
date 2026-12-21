@@ -11,7 +11,7 @@ interface Step {
 // Define los pasos aquí o recíbelos por props si lo prefieres
 const steps: Step[] = [
 	{
-		title: "¡Bienvenido a Marca Estilo!",
+		title: "¡Bienvenido a Tiendas Garage Elite!",
 		description: "Aquí podrás gestionar tus pedidos, productos y mucho más. Te mostraremos las funciones principales.",
 	},
 	{

@@ -14,7 +14,7 @@ const sections = [
   {
     number: "02",
     title: "Costo de Envío",
-    body: "El costo de envío se calcula en el checkout según ciudad de destino y se muestra antes de pagar. Aceptamos transferencia bancaria o pago coordinado por WhatsApp. El valor final — incluyendo envío — se muestra antes de confirmar la compra. Promociones de envío gratis aplican únicamente cuando se indique expresamente en el sitio web o campañas oficiales de MillyStore.",
+    body: "El costo de envío se calcula en el checkout según ciudad de destino y se muestra antes de pagar. Aceptamos pago coordinado por WhatsApp. El valor final — incluyendo envío — se muestra antes de confirmar la compra. Promociones de envío gratis aplican únicamente cuando se indique expresamente en el sitio web o campañas oficiales de Tiendas Garage Elite.",
   },
   {
     number: "03",
@@ -25,7 +25,7 @@ const sections = [
   {
     number: "04",
     title: "Proceso de Despacho",
-    body: "Una vez aprobado tu pago recibirás un correo de confirmación de pedido. Cuando tu pedido sea despachado, recibirás un segundo correo con el número de guía para rastreo. Es responsabilidad del cliente proporcionar una dirección correcta y completa — MillyStore no se responsabiliza por retrasos o pérdidas por dirección incorrecta.",
+    body: "Una vez aprobado tu pago recibirás un correo de confirmación de pedido. Cuando tu pedido sea despachado, recibirás un segundo correo con el número de guía para rastreo. Es responsabilidad del cliente proporcionar una dirección correcta y completa — Tiendas Garage Elite no se responsabiliza por retrasos o pérdidas por dirección incorrecta.",
   },
   {
     number: "05",
@@ -35,12 +35,12 @@ const sections = [
   {
     number: "06",
     title: "Retrasos",
-    body: "MillyStore no se responsabiliza por retrasos ocasionados por el courier, eventos de fuerza mayor, feriados, desastres naturales, o problemas de orden público que impidan la entrega en el tiempo estimado.",
+    body: "Tiendas Garage Elite no se responsabiliza por retrasos ocasionados por el courier, eventos de fuerza mayor, feriados, desastres naturales, o problemas de orden público que impidan la entrega en el tiempo estimado.",
   },
   {
     number: "07",
     title: "Retiro en Bodega",
-    body: "MillyStore es una tienda 100% virtual. No contamos con tienda física ni opción de retiro en bodega. Todos los pedidos se envían por courier a la dirección que indiques en el checkout.",
+    body: "Tiendas Garage Elite es una tienda 100% virtual. No contamos con tienda física ni opción de retiro en bodega. Todos los pedidos se envían por courier a la dirección que indiques en el checkout.",
   },
   {
     number: "08",
@@ -526,13 +526,13 @@ const PoliticasEnvio: React.FC = () => {
                     <p className="env-contact-desc">
                       Consultas sobre tu envío — escríbenos con tu número de pedido.
                     </p>
-                    <a href="https://wa.me/593985840543" target="_blank" rel="noreferrer" className="env-btn">
-                      0985840543
+                    <a href="https://wa.me/59389190077" target="_blank" rel="noreferrer" className="env-btn">
+                      0989190077
                     </a>
                   </div>
                   <div style={{ fontSize: "12px", color: isLight ? "#64748b" : "#3a3750", textAlign: "right", lineHeight: 1.8 }}>
                     <div style={{ color: isLight ? "#64748b" : "#5a5570", marginBottom: 4 }}>WhatsApp</div>
-                    <div style={{ color: "#dcb432", fontWeight: 600 }}>0985840543</div>
+                    <div style={{ color: "#dcb432", fontWeight: 600 }}>0989190077</div>
                   </div>
                 </div>
               </div>
@@ -568,8 +568,8 @@ const PoliticasEnvio: React.FC = () => {
 
           {/* NOTA FINAL */}
           <div className="env-consent">
-            <strong>MillyStore</strong> — Tienda online de moda europea · Domicilio: Ecuador.<br />
-            Los tiempos de entrega son estimados y pueden variar por factores externos al control de MillyStore.
+            <strong>Tiendas Garage Elite</strong> — Tienda online de ropa · Domicilio: Ecuador.<br />
+            Los tiempos de entrega son estimados y pueden variar por factores externos al control de Tiendas Garage Elite.
           </div>
 
           {/* FOOTER */}

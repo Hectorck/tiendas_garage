@@ -7,7 +7,7 @@ export const revalidate = 1800;
 
 // Metadata generation for SEO (server-side)
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.millystore.com.ec";
+  const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://tiendasgarageelite.com";
   const { slug } = await params;
 
   try {
@@ -27,20 +27,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         priceText = `Precio: $${price.toFixed(2)} - Oferta: $${promoPrice.toFixed(2)}`;
       }
 
-      const seoDescription = `${description.substring(0, 100)}. ${priceText}. Perfumes originales importados desde USA con envíos a Ecuador.`;
+      const seoDescription = `${description.substring(0, 100)}. ${priceText}. Compra ropa online con envíos a Ecuador.`;
 
       return {
-        title: `${product.nombre} | IMW - Perfumes originales`,
+        title: `${product.nombre} | Tiendas Garage Elite`,
         description: seoDescription.substring(0, 160),
         keywords: [
           product.nombre,
-          "Perfumes originales",
-          "Perfumes importados",
-          "Perfumes USA",
-          "IMW",
+          "Ropa online",
+          "Moda",
+          "Tiendas Garage Elite",
           product.categoria || "",
           product.subcategoria || "",
-          `Perfumes $${price.toFixed(2)}`,
+          `Ropa $${price.toFixed(2)}`,
         ].filter(Boolean),
         openGraph: {
           title: product.nombre,
@@ -48,7 +47,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
           type: "website",
           locale: "es_EC",
           url: `${SITE_URL}/${product.slug}`,
-          siteName: "IMW - In My Wardrobe",
+          siteName: "Tiendas Garage Elite",
           images: [
             {
               url: firstImage,
@@ -74,14 +73,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       const description = blog.excerpt || blog.content?.substring(0, 160) || blog.title;
 
       return {
-        title: `${blog.title} | IMW Blog`,
+        title: `${blog.title} | Blog Tiendas Garage Elite`,
         description: description.substring(0, 160),
         keywords: [
           blog.title,
-          "Blog IMW",
-          "Perfumes",
-          "Tips de perfumes",
-          "Decants",
+          "Blog Tiendas Garage Elite",
+          "Moda",
+          "Tips de moda",
+          "Tendencias",
         ],
         openGraph: {
           title: blog.title,
@@ -89,7 +88,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
           type: "article",
           locale: "es_EC",
           url: `${SITE_URL}/${blog.slug}`,
-          siteName: "IMW - In My Wardrobe",
+          siteName: "Tiendas Garage Elite",
           images: firstImage ? [
             {
               url: firstImage,
@@ -113,8 +112,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   // Fallback metadata
   return {
-    title: "IMW - In My Wardrobe",
-    description: "Tienda online de perfumes originales importados desde USA",
+    title: "Tiendas Garage Elite",
+    description: "Tienda online de ropa y moda con envíos a Ecuador",
   };
 }
 

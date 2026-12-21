@@ -1,30 +1,30 @@
 
 /**
- * Datos estructurados SEO para MILLY STORE
+ * Datos estructurados SEO para Tiendas Garage Elite
  * Schema.org
  */
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_BASE_URL ||
-  "https://millystore.com.ec";
+  "https://tiendasgarageelite.com";
 
 export function StructuredData() {
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": `${SITE_URL}/#organization`,
-    name: "MILLY STORE",
+    name: "Tiendas Garage Elite",
     url: SITE_URL,
     logo: `${SITE_URL}/logo.png`,
     description:
-      "Tienda online de moda europea para mujeres, hombres y niños. Encuentra ropa y tendencias de moda con envíos a todo Ecuador.",
+      "Tienda online de ropa y moda para mujeres, hombres y niños. Encuentra ropa y tendencias de moda con envíos a todo Ecuador.",
   };
 
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": `${SITE_URL}/#website`,
-    name: "MILLY STORE",
+    name: "Tiendas Garage Elite",
     url: SITE_URL,
     publisher: {
       "@id": `${SITE_URL}/#organization`,
@@ -36,12 +36,12 @@ export function StructuredData() {
     "@context": "https://schema.org",
     "@type": "Store",
     "@id": `${SITE_URL}/#store`,
-    name: "MILLY STORE",
+    name: "Tiendas Garage Elite",
     url: SITE_URL,
     image: `${SITE_URL}/og-image.jpg`,
     logo: `${SITE_URL}/logo.png`,
     description:
-      "Tienda online de ropa y moda europea para mujeres, hombres y niños. Envíos a todo Ecuador.",
+      "Tienda online de ropa y moda para mujeres, hombres y niños. Envíos a todo Ecuador.",
     priceRange: "$$",
     address: {
       "@type": "PostalAddress",

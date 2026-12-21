@@ -26,11 +26,11 @@ function normalizeForSerialization(obj: any): any {
 // Estructura por defecto de la landing page
 const DEFAULT_LANDING = {
   hero: {
-    title: "Bienvenido a Marca Estilo",
-    subtitle: "Camisetas exclusivas para marcar tu estilo",
+    title: "Bienvenido a Tiendas Garage Elite",
+    subtitle: "Ropa de moda para marcar tu estilo",
     image: null,
     buttonText: "Explorar productos",
-    buttonLink: "/tienda"
+    buttonLink: "/productos"
   },
   featuredProducts: [],
   categories: [],

@@ -31,27 +31,27 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
     }
   }
 
-  const title = `${categoryName} | MILLY STORE - Moda Europea Online`;
-  const description = `Explora nuestra colección de ${categoryName}. Ropa y moda europea de calidad con envíos inmediatos a todo Ecuador. ${categoryName} para mujeres, hombres y niños.`;
+  const title = `${categoryName} | Tiendas Garage Elite - Moda Online`;
+  const description = `Explora nuestra colección de ${categoryName}. Ropa y moda de calidad con envíos a todo Ecuador. ${categoryName} para mujeres, hombres y niños.`;
   const url = catId ? `/productos?cat=${catId}` : "/productos";
 
   return {
     title,
     description,
-    keywords: [categoryName, "ropa online", "moda europea", "comprar ropa", "tienda online", "MILLY STORE", "envíos Ecuador"],
+    keywords: [categoryName, "ropa online", "moda online", "comprar ropa", "tienda online", "Tiendas Garage Elite", "envíos Ecuador"],
     openGraph: {
       title,
       description,
-      url: `https://www.millystore.com.ec${url}`,
+      url: `https://tiendasgarageelite.com${url}`,
       type: "website",
-      siteName: "MILLY STORE",
+      siteName: "Tiendas Garage Elite",
       locale: "es_EC",
       images: [
         {
-          url: "https://www.millystore.com.ec/og-image.jpg",
+          url: "https://tiendasgarageelite.com/og-image.jpg",
           width: 1200,
           height: 630,
-          alt: `MILLY STORE - ${categoryName}`,
+          alt: `Tiendas Garage Elite - ${categoryName}`,
         },
       ],
     },
@@ -59,10 +59,10 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
       card: "summary_large_image",
       title,
       description,
-      images: ["https://www.millystore.com.ec/twitter-image.jpg"],
+      images: ["https://tiendasgarageelite.com/twitter-image.jpg"],
     },
     alternates: {
-      canonical: `https://www.millystore.com.ec${url}`,
+      canonical: `https://tiendasgarageelite.com${url}`,
     },
   };
 }

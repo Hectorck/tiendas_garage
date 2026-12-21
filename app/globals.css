@@ -3,36 +3,37 @@
 
 :root {
   /* ============================================================
-     PALETA DE COLORES — MILLY STORE
+     PALETA DE COLORES — TIENDAS GARAGE ELITE
      Opción A (ACTIVA) · Burdeos & Crema  → fiel al logo, elegante y sobrio
      Para cambiar de opción: reemplaza SOLO los valores de este bloque
      por los de la opción B o C (más abajo, comentadas).
      ============================================================ */
 
-  /* --- Burdeos (base dark) --- */
-  --color-vino: #2a0507;            /* fondo dark */
-  --color-vino-deep: #1c0305;       /* footer dark */
-  --color-burdeos: #400709;         /* superficies dark (el burdeos del logo) */
-  --color-burdeos-light: #531219;   /* hover / superficies elevadas */
-  --color-burdeos-border: #6b2830;  /* bordes en dark */
+  /* --- Negro (fondo) --- */
+  --color-black: #000000;            /* fondo principal */
+  --color-black-deep: #0a0a0a;       /* footer y superficies más oscuras */
+  --color-black-surface: #111111;    /* superficies intermedias */
+  --color-black-light: #1a1a1a;      /* hover / superficies elevadas */
 
-  /* --- Crema (base light + texto dark) --- */
-  --color-crema: #f6ebe0;           /* texto principal en dark (el crema del logo) */
-  --color-crema-claro: #faf4ee;     /* fondo light */
-  --color-crema-surface: #f1e3d6;   /* superficies light */
-  --color-crema-border: #e2cfc0;    /* bordes en light */
-  --color-taupe: #d4bfb0;           /* texto secundario dark */
-  --color-cacao: #6b4a47;           /* texto secundario light */
+  /* --- Dorado (bordes y acentos) --- */
+  --color-gold: #D4AF37;             /* dorado principal (bordes) */
+  --color-gold-light: #E6C547;       /* dorado más claro para hover */
+  --color-gold-dark: #B8962F;        /* dorado más oscuro */
+  --color-gold-muted: #9A8028;       /* dorado atenuado */
+
+  /* --- Blanco (texto) --- */
+  --color-white: #ffffff;            /* texto principal */
+  --color-white-muted: #e0e0e0;      /* texto secundario */
+  --color-white-dim: #b0b0b0;        /* texto muy secundario / placeholders */
 
   /* --- Botones / CTA --- */
-  --color-cta-dark: #f6ebe0;        /* botón principal en dark (crema) */
-  --color-cta-dark-hover: #e6d2bd;
-  --color-cta-light: #5a0a12;       /* botón principal en light (burdeos) */
-  --color-cta-light-hover: #440409;
+  --color-cta: #D4AF37;              /* botón principal (dorado) */
+  --color-cta-hover: #E6C547;        /* hover del botón */
+  --color-cta-text: #000000;         /* texto del botón (negro para contraste) */
 
   /* --- Acentos / detalles --- */
-  --color-accent-dark: #d9b08c;     /* champagne rosado sobre fondo dark */
-  --color-accent-light: #8c2f39;    /* vino rojizo legible sobre crema */
+  --color-accent: #FFD700;           /* dorado brillante para detalles */
+  --color-accent-hover: #FFE44D;     /* hover de acentos */
 
   /* ------------------------------------------------------------
      OPCIÓN B · Burdeos & Oro champagne (más lujo / joyería)
@@ -77,99 +78,100 @@
   color-scheme: dark;
 
   /* --- Semántica --- */
-  --background: var(--color-vino);
-  --foreground: var(--color-crema);
+  --background: var(--color-black);
+  --foreground: var(--color-white);
 
-  --bg: var(--color-vino);
-  --bgSecondary: var(--color-burdeos);
+  --bg: var(--color-black);
+  --bgSecondary: var(--color-black-surface);
 
-  --text: var(--color-crema);
-  --textSecondary: var(--color-taupe);
+  --text: var(--color-white);
+  --textSecondary: var(--color-white-muted);
 
-  --border: var(--color-burdeos-border);
+  --border: var(--color-gold);
 
-  --cardBg: var(--color-burdeos);
+  --cardBg: var(--color-black-surface);
 
   /* --- Colores de marca / acción --- */
-  --primary: var(--color-cta-dark);
-  --primaryHover: var(--color-cta-dark-hover);
-  --primaryForeground: var(--color-vino);
+  --primary: var(--color-cta);
+  --primaryHover: var(--color-cta-hover);
+  --primaryForeground: var(--color-cta-text);
 
-  --secondary: var(--color-burdeos);
-  --secondaryHover: var(--color-burdeos-light);
-  --secondaryForeground: var(--color-crema);
+  --secondary: var(--color-black-surface);
+  --secondaryHover: var(--color-black-light);
+  --secondaryForeground: var(--color-white);
 
-  --accent: var(--color-accent-dark);
-  --accentForeground: var(--color-vino);
+  --accent: var(--color-accent);
+  --accentForeground: var(--color-black);
 
-  --muted: var(--color-burdeos);
-  --mutedForeground: var(--color-taupe);
+  --muted: var(--color-black-surface);
+  --mutedForeground: var(--color-white-dim);
 
-  --card: var(--color-burdeos);
-  --cardForeground: var(--color-crema);
+  --card: var(--color-black-surface);
+  --cardForeground: var(--color-white);
 
-  --galleryImgBg: var(--color-burdeos);
+  --galleryImgBg: var(--color-black-surface);
 
   /* --- Navbar / Footer --- */
-  --navbarBg: rgba(42, 5, 7, 0.85);
-  --navbarBgHover: var(--color-burdeos);
-  --navbarText: var(--color-crema);
-  --navbarTextMuted: var(--color-accent-dark);
+  --navbarBg: rgba(0, 0, 0, 0.95);
+  --navbarBgHover: var(--color-black-surface);
+  --navbarText: var(--color-white);
+  --navbarTextMuted: var(--color-gold);
 
-  --footerBg: var(--color-vino-deep);
-  --footerText: var(--color-crema);
-  --footerTextMuted: var(--color-taupe);
+  --footerBg: var(--color-black-deep);
+  --footerText: var(--color-white);
+  --footerTextMuted: var(--color-white-muted);
 }
 
 /* --- Tema Claro ---
-   Se activa con la clase .light o con data-theme="light" en <html> */
+   Se activa con la clase .light o con data-theme="light" en <html>
+   Usamos la misma paleta que el tema oscuro (negro, dorado, blanco) */
 .light,
 :root[data-theme="light"] {
-  color-scheme: light;
+  color-scheme: dark;
 
   /* --- Semántica --- */
-  --background: var(--color-crema-claro) !important;
-  --foreground: var(--color-vino) !important;
+  --background: var(--color-black);
+  --foreground: var(--color-white);
 
-  --bg: var(--color-crema-claro) !important;
-  --bgSecondary: var(--color-crema-surface) !important;
+  --bg: var(--color-black);
+  --bgSecondary: var(--color-black-surface);
 
-  --text: var(--color-vino) !important;
-  --textSecondary: var(--color-cacao) !important;
+  --text: var(--color-white);
+  --textSecondary: var(--color-white-muted);
 
-  --border: var(--color-crema-border) !important;
+  --border: var(--color-gold);
 
-  --cardBg: #ffffff !important;
+  --cardBg: var(--color-black-surface);
 
   /* --- Colores de marca / acción --- */
-  --primary: var(--color-cta-light) !important;
-  --primaryHover: var(--color-cta-light-hover) !important;
-  --primaryForeground: var(--color-crema) !important;
+  --primary: var(--color-cta);
+  --primaryHover: var(--color-cta-hover);
+  --primaryForeground: var(--color-cta-text);
 
-  --secondary: var(--color-burdeos) !important;
-  --secondaryHover: var(--color-burdeos-light) !important;
-  --secondaryForeground: var(--color-crema) !important;
+  --secondary: var(--color-black-surface);
+  --secondaryHover: var(--color-black-light);
+  --secondaryForeground: var(--color-white);
 
-  --accent: var(--color-accent-light) !important;
-  --accentForeground: var(--color-crema) !important;
+  --accent: var(--color-accent);
+  --accentForeground: var(--color-black);
 
-  --muted: var(--color-crema-surface) !important;
-  --mutedForeground: var(--color-cacao) !important;
+  --muted: var(--color-black-surface);
+  --mutedForeground: var(--color-white-dim);
 
-  --card: #ffffff !important;
-  --cardForeground: var(--color-vino) !important;
+  --card: var(--color-black-surface);
+  --cardForeground: var(--color-white);
 
-  --galleryImgBg: var(--color-crema-surface) !important;
+  --galleryImgBg: var(--color-black-surface);
 
   /* --- Navbar / Footer --- */
-  --navbarBg: rgba(250, 244, 238, 0.85) !important;
-  --navbarBgHover: rgba(250, 244, 238, 0.95) !important;
-  --navbarText: var(--color-vino) !important;
-  --navbarTextMuted: var(--color-accent-light) !important;
+  --navbarBg: rgba(0, 0, 0, 0.95);
+  --navbarBgHover: var(--color-black-surface);
+  --navbarText: var(--color-white);
+  --navbarTextMuted: var(--color-gold);
 
-  --footerBg: var(--color-crema-surface) !important;
-  --footerText: var(--color-vino) !important;
-  --footerTextMuted: var(--color-cacao) !important;
+  --footerBg: var(--color-black-deep);
+  --footerText: var(--color-white);
+  --footerTextMuted: var(--color-white-muted);
 }
 
 @theme inline {
@@ -328,7 +330,7 @@ html.light .pc-card {
 }
 
 .pc-card:hover {
-  border-color: #7B9BC0;
+  border-color: var(--color-gold);
   box-shadow: 0 8px 40px rgba(212,175,55,0.18);
 }
 
@@ -389,6 +391,20 @@ html.light .pc-price-old {
   color: #64748b !important;
 }
 
+.pc-price-afiliado {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  color: var(--primary);
+  transition: color 0.25s ease;
+}
+
+@media (min-width: 640px) {
+  .pc-price-afiliado {
+    font-size: 12px;
+  }
+}
+
 .pc-img-wrap {
   position: relative;
   width: 100%;
@@ -423,7 +439,7 @@ html.light .pc-img-wrap {
   top: 10px;
   left: 10px;
   z-index: 10;
-  background: #7B9BC0;
+  background: var(--color-gold);
   color: #000000;
   font-family: 'Barlow', sans-serif;
   font-size: 10px;
@@ -451,7 +467,7 @@ html.light .pc-img-wrap {
   text-transform: uppercase;
   color: #ffffff;
   background: #000000;
-  border: 1px solid #7B9BC0;
+  border: 1px solid var(--color-gold);
   padding: 5px 12px;
   border-radius: 2px;
 }
@@ -480,7 +496,7 @@ html.light .pc-img-wrap {
 .pc-fav.is-fav {
   opacity: 1;
   transform: scale(1);
-  background: #7B9BC0;
+  background: var(--color-gold);
   color: #000000;
 }
 
@@ -514,5 +530,5 @@ html.light .pc-img-wrap {
 .pc-card:hover .pc-name,
 .pc-card:hover .pc-price-final,
 .pc-card:hover .pc-price-old {
-  color: #7B9BC0;
+  color: var(--color-gold);
 }

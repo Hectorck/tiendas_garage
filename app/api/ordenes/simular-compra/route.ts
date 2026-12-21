@@ -56,7 +56,7 @@ function buildOrderEmailHTML(orden: any): string {
 <body>
   <div class="container">
     <div class="header">
-      <h1>🛍️ Marca Estilo</h1>
+      <h1>🛍️ Tiendas Garage Elite</h1>
       <p>Tu orden ha sido recibida - Simulación</p>
     </div>
     
@@ -162,8 +162,8 @@ function buildOrderEmailHTML(orden: any): string {
     </div>
 
     <div class="footer">
-      <p>Este correo fue enviado automáticamente por Marca Estilo</p>
-      <p class="footer-small">© ${new Date().getFullYear()} Marca Estilo. Todos los derechos reservados.</p>
+      <p>Este correo fue enviado automáticamente por Tiendas Garage Elite</p>
+      <p class="footer-small">© ${new Date().getFullYear()} Tiendas Garage Elite. Todos los derechos reservados.</p>
     </div>
   </div>
 </body>
@@ -429,7 +429,7 @@ export async function POST(req: NextRequest) {
       const resend = new Resend(process.env.RESEND_API_KEY);
 
       await resend.emails.send({
-        from: process.env.EMAIL_FROM_ADDRESS || "Marca Estilo <noreply@marcaestilo.com>",
+        from: process.env.EMAIL_FROM_ADDRESS || "Tiendas Garage Elite <noreply@tiendasgarageelite.com>",
         to: email,
         subject: `Tu orden #${resultado.orderId} ha sido recibida`,
         html: emailHtml,

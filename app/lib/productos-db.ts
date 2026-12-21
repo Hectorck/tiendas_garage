@@ -66,6 +66,7 @@ export interface Producto {
   descripcion?: string;
   precio?: number;
   precioPromocional?: string;
+  precioAfiliado?: number;
   descuento?: number;
   stock?: number;
   isCamiseta?: boolean;
@@ -412,6 +413,11 @@ export async function actualizarProducto(id: string, data: Partial<Producto>): P
   // Si precioPromocional es undefined, "" o "0" en el data original, eliminarlo explícitamente del documento
   if (data.precioPromocional === undefined || data.precioPromocional === "" || data.precioPromocional === "0") {
     cleanData.precioPromocional = deleteField();
+  }
+
+  // Si precioAfiliado es undefined, "" o "0" en el data original, eliminarlo explícitamente del documento
+  if (data.precioAfiliado === undefined || data.precioAfiliado === "" || data.precioAfiliado === "0") {
+    cleanData.precioAfiliado = deleteField();
   }
 
   await updateDoc(doc(db, COLLECTION, id), cleanData);

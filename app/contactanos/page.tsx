@@ -496,7 +496,7 @@ const Contacto: React.FC = () => {
 
           <div className="ct-badge">
             <div className="ct-badge-dot" />
-            MillyStore · -Ecuador
+            Tiendas Garage Elite · Ecuador
           </div>
 
           <h1 className="ct-title">
@@ -507,7 +507,7 @@ const Contacto: React.FC = () => {
           <div className="ct-divider" />
 
           <p className="ct-subtitle">
-            Respuesta rápida por WhatsApp. También puedes escribirnos al correo o seguirnos en redes.
+            Respuesta rápida por WhatsApp. Síguenos en nuestras redes sociales.
           </p>
         </div>
 
@@ -516,7 +516,7 @@ const Contacto: React.FC = () => {
 
           {/* WHATSAPP — featured */}
           <a
-            href="https://wa.me/593985840543"
+            href="https://wa.me/59389190077"
             target="_blank"
             rel="noreferrer"
             className="ct-card ct-card-wa"
@@ -531,7 +531,7 @@ const Contacto: React.FC = () => {
               </div>
 
               <div className="ct-card-label" style={{ marginBottom: 8 }}>WhatsApp directo</div>
-              <div className="ct-card-value-lg">0985840543</div>
+              <div className="ct-card-value-lg">0989190077</div>
               <p className="ct-card-sub" style={{ marginTop: 10 }}>
                 La forma más rápida de contactarnos.<br />
                 <strong>Respuesta en minutos</strong> durante horario de atención.
@@ -552,41 +552,6 @@ const Contacto: React.FC = () => {
             </div>
           </a>
 
-          {/* CORREO ELECTRÓNICO */}
-          <div className="ct-card" style={{ animationDelay: "0.12s" }}>
-            <div className="ct-icon-wrap">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-              </svg>
-            </div>
-            <div className="ct-card-label">Correo electrónico</div>
-            <div className="ct-card-value" style={{ fontSize: "20px", wordBreak: "break-all" }}>elopez26112003@gmail.com</div>
-            <p className="ct-card-sub" style={{ marginTop: 4 }}>
-              Para consultas, pedidos especiales o cualquier duda.
-            </p>
-            <div style={{ display: "flex", gap: 10, marginTop: "auto", flexWrap: "wrap" }}>
-              <a href="mailto:elopez26112003@gmail.com" className="ct-cta" style={{ padding: "10px 18px", fontSize: "11px" }}>
-                Escribir correo
-                <span aria-hidden="true">→</span>
-              </a>
-              <button
-                type="button"
-                className="ct-copy-btn"
-                onClick={async () => {
-                  try {
-                    await navigator.clipboard.writeText("elopez26112003@gmail.com");
-                    setCopied(true);
-                    setTimeout(() => setCopied(false), 2000);
-                  } catch {
-                    // Portapapeles no disponible
-                  }
-                }}
-              >
-                {copied ? "Copiado ✓" : "Copiar"}
-              </button>
-            </div>
-          </div>
-
           {/* HORARIO */}
           <div className="ct-card" style={{ animationDelay: "0.19s" }}>
             <div className="ct-icon-wrap">
@@ -598,10 +563,7 @@ const Contacto: React.FC = () => {
 
             <div style={{ marginTop: 4 }}>
               {[
-                { day: "Lunes – Viernes", time: "9:00 – 18:00" },
-                { day: "Sábados", time: "9:00 – 13:00" },
-                { day: "Domingos", time: null },
-                { day: "Feriados", time: null },
+                { day: "Lunes – Domingo", time: "10:00 – 23:00" },
               ].map((row) => (
                 <div className="ct-horario-row" key={row.day}>
                   <span className="ct-horario-day">{row.day}</span>
@@ -614,7 +576,7 @@ const Contacto: React.FC = () => {
             </div>
 
             <p className="ct-card-sub" style={{ marginTop: 6 }}>
-              Fuera de horario respondemos al siguiente día hábil.
+              Atendemos todos los días de la semana.
             </p>
           </div>
 
@@ -630,24 +592,24 @@ const Contacto: React.FC = () => {
 
             <div style={{ marginTop: 4 }}>
               <a
-                href="https://www.instagram.com/milly.store_ec/"
+                href="https://www.instagram.com/tiendasgarageelite/"
                 target="_blank"
                 rel="noreferrer"
                 className="ct-social-link"
               >
                 <span className="ct-social-platform">Instagram</span>
-                <span className="ct-social-handle">@milly.store_ec</span>
+                <span className="ct-social-handle">@tiendasgarageelite</span>
                 <span className="ct-social-arrow">→</span>
               </a>
 
               <a
-                href="https://www.tiktok.com/@milly.store_ec"
+                href="https://www.tiktok.com/@tiendasgarageelite"
                 target="_blank"
                 rel="noreferrer"
                 className="ct-social-link"
               >
                 <span className="ct-social-platform">TikTok</span>
-                <span className="ct-social-handle">@milly.store_ec</span>
+                <span className="ct-social-handle">@tiendasgarageelite</span>
                 <span className="ct-social-arrow">→</span>
               </a>
             </div>
@@ -665,15 +627,19 @@ const Contacto: React.FC = () => {
               </svg>
             </div>
             <div className="ct-card-label">Ubicación</div>
-            <div className="ct-card-value" style={{ fontSize: "22px" }}>Cariamanga, Loja, Ecuador</div>
-            <div className="ct-tag">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-              </svg>
-              Tienda 100% online
-            </div>
+            <div className="ct-card-value" style={{ fontSize: "18px" }}>Muchelote 1, 3era Etapa Mz 24-41 villa 30, Guayaquil</div>
+            <a
+              href="https://maps.app.goo.gl/WSBabEDEQ5EiKLWB7"
+              target="_blank"
+              rel="noreferrer"
+              className="ct-cta"
+              style={{ marginTop: 12, padding: "10px 18px", fontSize: "12px" }}
+            >
+              Ver en Google Maps
+              <span aria-hidden="true">→</span>
+            </a>
             <p className="ct-card-sub" style={{ marginTop: 8 }}>
-              No contamos con tienda física ni retiro en bodega. Todos los pedidos se envían por courier a todo Ecuador.
+              Visítanos en nuestra ubicación física o pide por WhatsApp.
             </p>
           </div>
 
@@ -681,7 +647,7 @@ const Contacto: React.FC = () => {
 
         {/* ── FOOTER ── */}
         <div className="ct-footer">
-          <p>© {new Date().getFullYear()} Milly Store. Todos los derechos reservados.</p>
+          <p>© {new Date().getFullYear()} Tiendas Garage Elite. Todos los derechos reservados.</p>
           <Link href="/">← Volver al inicio</Link>
         </div>
 

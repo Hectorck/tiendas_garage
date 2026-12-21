@@ -12,12 +12,12 @@ interface SEOProps {
   structuredData?: object;
 }
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.millystore.com.ec";
-const SITE_NAME = "MILLY STORE";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://tiendasgarageelite.com";
+const SITE_NAME = "Tiendas Garage Elite";
 
 export default function SEO({
-  title = "MILLY STORE | Moda europea para mujeres, hombres y niños",
-  description = "Tienda online de ropa y moda europea para mujeres, hombres y niños. Envíos inmediatos a todo Ecuador. Encuentra las últimas tendencias de moda en Cariamanga, Loja.",
+  title = "Tiendas Garage Elite | Tienda de ropa online",
+  description = "Tienda online de ropa y moda para mujeres, hombres y niños. Envíos a todo Ecuador. Encuentra las últimas tendencias de moda con los mejores precios.",
   image = "/og-image.jpg",
   url = "",
   type = "website",
@@ -85,18 +85,18 @@ export default function SEO({
 
     // Cleanup: restaurar metadata por defecto al desmontar
     return () => {
-      document.title = "MILLY STORE | Moda europea para mujeres, hombres y niños";
-      updateMetaTag("description", "Tienda online de ropa y moda europea para mujeres, hombres y niños. Envíos inmediatos a todo Ecuador. Encuentra las últimas tendencias de moda en Cariamanga, Loja.");
-      updateMetaTag("og:title", "MILLY STORE | Moda europea para mujeres, hombres y niños", true);
-      updateMetaTag("og:description", "Tienda online de ropa y moda europea para mujeres, hombres y niños. Envíos inmediatos a todo Ecuador. Encuentra las últimas tendencias de moda en Cariamanga, Loja.", true);
+      document.title = "Tiendas Garage Elite | Tienda de ropa online";
+      updateMetaTag("description", "Tienda online de ropa y moda para mujeres, hombres y niños. Envíos a todo Ecuador. Encuentra las últimas tendencias de moda con los mejores precios.");
+      updateMetaTag("og:title", "Tiendas Garage Elite | Tienda de ropa online", true);
+      updateMetaTag("og:description", "Tienda online de ropa y moda para mujeres, hombres y niños. Envíos a todo Ecuador. Encuentra las últimas tendencias de moda con los mejores precios.", true);
       updateMetaTag("og:type", "website", true);
       updateMetaTag("og:url", SITE_URL, true);
       updateMetaTag("og:image", `${SITE_URL}/og-image.jpg`, true);
       updateMetaTag("og:site_name", SITE_NAME, true);
       updateMetaTag("og:locale", "es_EC", true);
       updateMetaTag("twitter:card", "summary_large_image");
-      updateMetaTag("twitter:title", "MILLY STORE | Moda europea para mujeres, hombres y niños");
-      updateMetaTag("twitter:description", "Tienda online de ropa y moda europea para mujeres, hombres y niños. Envíos inmediatos a todo Ecuador. Encuentra las últimas tendencias de moda en Cariamanga, Loja.");
+      updateMetaTag("twitter:title", "Tiendas Garage Elite | Tienda de ropa online");
+      updateMetaTag("twitter:description", "Tienda online de ropa y moda para mujeres, hombres y niños. Envíos a todo Ecuador. Encuentra las últimas tendencias de moda con los mejores precios.");
       updateMetaTag("twitter:image", `${SITE_URL}/og-image.jpg`);
       if (canonical) canonical.setAttribute("href", SITE_URL);
       const script = document.querySelector('script[type="application/ld+json"][data-seo]');

@@ -6,26 +6,26 @@ import BlogsClient from "./BlogsClient";
 export const revalidate = 1800;
 
 export async function generateMetadata(): Promise<Metadata> {
-  const title = "Blog | MILLY STORE - Consejos de moda y tendencias";
-  const description = "Descubre los últimos consejos de moda, tendencias y novedades de MILLY STORE. Artículos sobre estilo, combinaciones y tendencias europeas para mujeres, hombres y niños.";
+  const title = "Blog | Tiendas Garage Elite - Consejos de moda y tendencias";
+  const description = "Descubre los últimos consejos de moda, tendencias y novedades de Tiendas Garage Elite. Artículos sobre estilo, combinaciones y tendencias para mujeres, hombres y niños.";
 
   return {
     title,
     description,
-    keywords: ["blog moda", "consejos de vestir", "tendencias moda", "MILLY STORE", "moda europea", "ropa online", "fashion blog"],
+    keywords: ["blog moda", "consejos de vestir", "tendencias moda", "Tiendas Garage Elite", "moda online", "ropa online", "fashion blog"],
     openGraph: {
       title,
       description,
-      url: "https://www.millystore.com.ec/blogs",
+      url: "https://tiendasgarageelite.com/blogs",
       type: "website",
-      siteName: "MILLY STORE",
+      siteName: "Tiendas Garage Elite",
       locale: "es_EC",
       images: [
         {
-          url: "https://www.millystore.com.ec/og-image.jpg",
+          url: "https://tiendasgarageelite.com/og-image.jpg",
           width: 1200,
           height: 630,
-          alt: "MILLY STORE Blog - Consejos de moda",
+          alt: "Tiendas Garage Elite Blog - Consejos de moda",
         },
       ],
     },
@@ -33,10 +33,10 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title,
       description,
-      images: ["https://www.millystore.com.ec/twitter-image.jpg"],
+      images: ["https://tiendasgarageelite.com/twitter-image.jpg"],
     },
     alternates: {
-      canonical: "https://www.millystore.com.ec/blogs",
+      canonical: "https://tiendasgarageelite.com/blogs",
     },
   };
 }

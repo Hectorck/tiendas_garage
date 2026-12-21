@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getBlogById } from "../../lib/blogs-db";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.millystore.com.ec";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://tiendasgarageelite.com";
 
 // ISR: Revalidar cada hora (3600 segundos)
 // Significa que la página se cachea por 1 hora, después se regenera
@@ -52,19 +52,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
     if (!blog) {
       return {
-        title: "Artículo no encontrado | MillyStore",
+        title: "Artículo no encontrado | Tiendas Garage Elite",
         description: "El artículo que buscas no existe.",
       };
     }
 
     const description =
-      blog.excerpt || blog.content?.substring(0, 160) || "Artículo de MillyStore";
+      blog.excerpt || blog.content?.substring(0, 160) || "Artículo de Tiendas Garage Elite";
     const imageUrl = blog.image || `${SITE_URL}/default-blog-image.jpg`;
 
     return {
-      title: `${blog.title} | MillyStore`,
+      title: `${blog.title} | Tiendas Garage Elite`,
       description: description,
-      keywords: blog.tags || ["Ropa Europea", "moda Europea", "MillyStore"],
+      keywords: blog.tags || ["Ropa online", "moda", "Tiendas Garage Elite"],
       openGraph: {
         type: "article",
         url: `${SITE_URL}/blogs/${id}`,
@@ -80,7 +80,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         ],
         publishedTime: convertToISOString(blog.createdAt),
         modifiedTime: convertToISOString(blog.updatedAt),
-        authors: [blog.author || "MillyStore"],
+        authors: [blog.author || "Tiendas Garage Elite"],
       },
       twitter: {
         card: "summary_large_image",
@@ -95,7 +95,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   } catch (error) {
     console.error("Error generando metadata del blog:", error);
     return {
-      title: "Artículo | MillyStore",
+      title: "Artículo | Tiendas Garage Elite",
       description: "Cargando artículo...",
     };
   }

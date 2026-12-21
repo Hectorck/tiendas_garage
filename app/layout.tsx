@@ -17,9 +17,9 @@ export const revalidate = 1800;
 // Cambiar cuando tengas el dominio
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://www.millystore.com.ec";
+  "https://tiendasgarageelite.com";
 
-const SITE_NAME = "MILLY STORE";
+const SITE_NAME = "Tiendas Garage Elite";
 
 // Google Analytics 4 Measurement ID
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "G-WQ8GNSSWQG";
@@ -31,35 +31,31 @@ const barlowCondensed = Barlow_Condensed({
   variable: "--font-barlow-condensed",
 });
 
-// Aplica el theme ANTES del primer render (evita flash). Si no hay
-// preferencia guardada, arranca en dark (identidad de la marca).
+// Aplica el theme ANTES del primer render (evita flash). Siempre usa el tema único (negro/dorado/blanco).
 const themeInitScript = `
 (function () {
   try {
-    var stored = localStorage.getItem('theme');
-    var isDark = stored ? stored === 'dark' : true;
     var root = document.documentElement;
-    root.classList.toggle('dark', isDark);
-    root.setAttribute('data-theme', isDark ? 'dark' : 'light');
-    root.style.colorScheme = isDark ? 'dark' : 'light';
+    root.classList.add('dark');
+    root.setAttribute('data-theme', 'dark');
+    root.style.colorScheme = 'dark';
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', isDark ? '#0B0D12' : '#FFFFFF');
+    if (meta) meta.setAttribute('content', '#000000');
   } catch (e) {}
 })();
 `;
 
 export const metadata: Metadata = {
   title: {
-    default: "MILLY STORE | Moda europea para mujeres, hombres y niños",
-    template: "%s | MILLY STORE",
+    default: "Tiendas Garage Elite | Tienda de ropa online",
+    template: "%s | Tiendas Garage Elite",
   },
 
   description:
-    "Tienda online de ropa y moda europea para mujeres, hombres y niños. Envíos inmediatos a todo Ecuador. Encuentra las últimas tendencias de moda en Cariamanga, Loja. Ropa de calidad con entrega rápida.",
+    "Tienda online de ropa y moda para mujeres, hombres y niños. Envíos a todo Ecuador. Encuentra las últimas tendencias de moda con los mejores precios. Ropa de calidad con entrega rápida.",
 
   keywords: [
     "Tienda de ropa online",
-    "Moda europea",
     "Ropa para mujer",
     "Ropa para hombre",
     "Ropa para niños",
@@ -70,9 +66,10 @@ export const metadata: Metadata = {
     "Comprar ropa online",
     "Fashion Ecuador",
     "Ropa trendy",
-    "Envíos inmediatos",
-    "Cariamanga Loja",
-    "Milly Store",
+    "Tiendas Garage Elite",
+    "Moda femenina",
+    "Moda masculina",
+    "Ropa infantil",
   ],
 
   creator: SITE_NAME,
@@ -95,17 +92,17 @@ export const metadata: Metadata = {
     url: SITE_URL,
     siteName: SITE_NAME,
 
-    title: "MILLY STORE | Moda europea para mujeres, hombres y niños",
+    title: "Tiendas Garage Elite | Tienda de ropa online",
 
     description:
-      "Tienda online de ropa y moda europea para mujeres, hombres y niños. Envíos inmediatos a todo Ecuador. Encuentra las últimas tendencias de moda en Cariamanga, Loja.",
+      "Tienda online de ropa y moda para mujeres, hombres y niños. Envíos a todo Ecuador. Encuentra las últimas tendencias de moda con los mejores precios.",
 
     images: [
       {
         url: `${SITE_URL}/og-image.jpg`,
         width: 1200,
         height: 630,
-        alt: "MILLY STORE - Moda europea online",
+        alt: "Tiendas Garage Elite - Tienda de ropa online",
       },
     ],
   },
@@ -113,10 +110,10 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
 
-    title: "MILLY STORE | Moda europea para mujeres, hombres y niños",
+    title: "Tiendas Garage Elite | Tienda de ropa online",
 
     description:
-      "Tienda online de ropa y moda europea para mujeres, hombres y niños. Envíos inmediatos a todo Ecuador.",
+      "Tienda online de ropa y moda para mujeres, hombres y niños. Envíos a todo Ecuador.",
 
     images: [`${SITE_URL}/twitter-image.jpg`],
   },
@@ -156,11 +153,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   userScalable: true,
-  colorScheme: "light dark",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
-    { media: "(prefers-color-scheme: dark)", color: "#0B0D12" },
-  ],
+  colorScheme: "dark",
+  themeColor: "#000000",
 };
 
 export default function RootLayout({

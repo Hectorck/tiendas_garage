@@ -135,11 +135,79 @@
   color: var(--ft-text);
 }
 
+/* ---------- CTA de Afiliación ---------- */
+
+.ftAffiliateCta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  margin: 0 0 64px;
+  padding: 56px 40px;
+  border: 2px solid var(--ft-accent);
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--ft-surface) 0%, var(--ft-accent-soft) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  text-align: center;
+  box-shadow: 0 8px 32px -8px var(--ft-accent-soft);
+}
+
+.ftAffiliateContent {
+  max-width: 700px;
+}
+
+.ftAffiliateTitle {
+  margin: 0 0 16px;
+  font-family: var(--ft-serif);
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--ft-text);
+  line-height: 1.1;
+}
+
+.ftAffiliateText {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.7;
+  color: var(--ft-muted);
+}
+
+.ftAffiliateButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 28px 56px;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 2rem;
+  font-weight: 800;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  box-shadow: 0 16px 48px -12px rgba(220, 38, 38, 0.9);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  white-space: nowrap;
+}
+
+.ftAffiliateButton svg {
+  width: 36px;
+  height: 36px;
+}
+
+.ftAffiliateButton:hover {
+  transform: translateY(-4px);
+  filter: brightness(1.1);
+  box-shadow: 0 20px 56px -14px rgba(220, 38, 38, 1);
+}
+
 /* ---------- Cuerpo principal ---------- */
 
 .ftMain {
   display: grid;
-  grid-template-columns: 1.6fr 0.8fr 1fr 1.3fr;
+  grid-template-columns: 1.6fr 1fr 1fr;
   gap: 48px;
 }
 
@@ -550,22 +618,39 @@ a.ftContactItem:hover .ftContactIcon { background: var(--ft-surface-hover); }
     max-width: 520px;
   }
 
-  .ftTrust { grid-template-columns: repeat(2, 1fr); }
-  .ftTrustItem:nth-child(3) { border-left: none; }
-  .ftTrustItem:nth-child(n + 3) { border-top: 1px solid var(--ft-border); }
+  .ftAffiliateCta {
+    flex-direction: column;
+    text-align: center;
+  }
 }
 
 @media (max-width: 767px) {
-  .ftContainer { padding: 40px 20px 100px; }
+  .ftContainer { padding: 32px 16px 100px; }
 
-  .ftTrust {
-    grid-template-columns: 1fr;
-    margin-bottom: 40px;
+  .ftAffiliateCta {
+    padding: 40px 20px;
+    margin-bottom: 32px;
+    gap: 28px;
   }
 
-  .ftTrustItem + .ftTrustItem {
-    border-left: none;
-    border-top: 1px solid var(--ft-border);
+  .ftAffiliateTitle {
+    font-size: 2rem;
+  }
+
+  .ftAffiliateText {
+    font-size: 1.1rem;
+  }
+
+  .ftAffiliateButton {
+    width: 100%;
+    justify-content: center;
+    padding: 24px 40px;
+    font-size: 1.5rem;
+  }
+
+  .ftAffiliateButton svg {
+    width: 28px;
+    height: 28px;
   }
 
   .ftMain {

@@ -64,6 +64,12 @@ const ProductoCard = React.memo(function ProductoCard({
 
   const { discount, hasDiscount, fakeOldPrice, finalPrice } =
     getCatalogPricing(producto);
+  
+  // Precio afiliado: usar precioAfiliado si existe, si no usar finalPrice
+  const precioAfiliado = producto.precioAfiliado && Number(producto.precioAfiliado) > 0
+    ? Number(producto.precioAfiliado)
+    : finalPrice;
+  const tienePrecioAfiliado = precioAfiliado < finalPrice;
 
   const getDetailUrl = () => {
     // Use slug if available, otherwise fallback to ID
@@ -164,6 +170,14 @@ const ProductoCard = React.memo(function ProductoCard({
                 <span className="pc-price-final">
                   ${finalPrice.toFixed(2)}{" "}
                   <span className="pc-price-currency">USD</span>
+                </span>
+              </div>
+            )}
+            
+            {tienePrecioAfiliado && (
+              <div className="pc-prices" style={{ marginTop: '4px' }}>
+                <span className="pc-price-afiliado">
+                  Afiliado: ${precioAfiliado.toFixed(2)} USD
                 </span>
               </div>
             )}

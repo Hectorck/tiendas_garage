@@ -18,11 +18,11 @@ import {
 // Estructura por defecto de la landing page
 export const DEFAULT_LANDING = {
   hero: {
-    title: "Bienvenido a Marca Estilo",
-    subtitle: "Camisetas exclusivas para marcar tu estilo",
+    title: "Bienvenido a Tiendas Garage Elite",
+    subtitle: "Ropa de moda para marcar tu estilo",
     image: null,
     buttonText: "Explorar productos",
-    buttonLink: "/tienda"
+    buttonLink: "/productos"
   },
   featuredProducts: [],
   categories: [], // NUEVO: categorías principales
@@ -74,7 +74,7 @@ const getLandingByVersion = async (version: "draft" | "published") => {
     let hero: any = base[heroKey] || base.hero || null;
 
     // En el editor (draft) no queremos que aparezca el hero
-    // por defecto "Bienvenido a Marca Estilo" como si fuera
+    // por defecto "Bienvenido a Tiendas Garage Elite" como si fuera
     // una sección creada por el usuario. Si no hay heroDraft
     // y el hero almacenado coincide con el DEFAULT_LANDING.hero,
     // devolvemos null para que el preview no lo pinte.

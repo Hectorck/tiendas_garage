@@ -20,6 +20,7 @@ type Producto = {
   variationAttributeIds?: string[];
   precio: string;
   precioPromocional?: string;
+  precioAfiliado?: string;
   descuento?: number;
   categoria: string;
   subcategoria?: string;
@@ -59,6 +60,9 @@ export default function ProductoForm({ initialData = null, onSave, onCancel }: P
   const [precio, setPrecio] = useState<string>(initialData?.precio || "");
   const [precioPromocional, setPrecioPromocional] = useState<string>(
     initialData?.precioPromocional || ""
+  );
+  const [precioAfiliado, setPrecioAfiliado] = useState<string>(
+    initialData?.precioAfiliado || ""
   );
   const [descuento, setDescuento] = useState<string>(
     initialData?.descuento !== undefined && initialData?.descuento !== null
@@ -1210,6 +1214,10 @@ export default function ProductoForm({ initialData = null, onSave, onCancel }: P
           }} placeholder="0" />
         </label>
         <label className="block">
+          <span className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-700">Precio afiliado</span>
+          <input className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 text-lg font-semibold text-slate-700 outline-none" type="number" min="0" value={precioAfiliado} onChange={e => setPrecioAfiliado(e.target.value)} placeholder="0" />
+        </label>
+        <label className="block">
           <span className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-700">Descuento calculado (%)</span>
           <input className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 text-lg font-semibold text-slate-400 outline-none" type="text" value={descuento ? `${descuento}%` : ""} placeholder="Sin descuento" readOnly />
         </label>
@@ -1463,6 +1471,7 @@ export default function ProductoForm({ initialData = null, onSave, onCancel }: P
         variationAttributeIds: hasVariations ? selectedAttributeIds : [],
         precio,
         precioPromocional: precioPromocional !== "" ? precioPromocional : undefined,
+        precioAfiliado: precioAfiliado !== "" ? precioAfiliado : undefined,
         descuento: descuentoFinal,
         categoria,
         subcategoria,
@@ -1489,6 +1498,8 @@ export default function ProductoForm({ initialData = null, onSave, onCancel }: P
         setStockVariants([]);
         setSelectedAttributeIds([]);
         setPrecio("");
+        setPrecioPromocional("");
+        setPrecioAfiliado("");
         setDescuento("");
         setCategoria("");
         setSubcategoria("");

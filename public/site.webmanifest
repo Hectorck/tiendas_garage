@@ -1,11 +1,11 @@
 {
-  "name": "Marca Estilo",
-  "short_name": "Marca Estilo",
-  "description": "Tienda online de camisetas para hombre. Diseños exclusivos, drops limitados y envíos a todo Ecuador.",
+  "name": "Tiendas Garage Elite",
+  "short_name": "Garage Elite",
+  "description": "Tienda online de ropa y moda para mujeres, hombres y niños. Envíos a todo Ecuador.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#080808",
-  "theme_color": "#dcb432",
+  "background_color": "#000000",
+  "theme_color": "#d4af37",
   "icons": [
     {
       "src": "/favicon.ico",

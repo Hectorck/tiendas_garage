@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { themeManager } from "./themeManager";
 
 /**
- * Loading de marca — MILLY STORE.
+ * Loading de marca — Tiendas Garage Elite.
  * - Sin imágenes: wordmark en texto con brillo que recorre las letras.
  * - Tema claro → vinotinto. Tema oscuro → blanco.
  * - Autocontenido: los keyframes viven en este archivo.
@@ -23,9 +23,9 @@ export function Loading3DIcon() {
   const isLight = theme === "light";
 
   const colors = {
-    "--mlyl-color": isLight ? "#5a0a12" : "#ffffff",
-    "--mlyl-shine": isLight ? "#c0525e" : "rgba(255, 255, 255, 0.28)",
-    "--mlyl-muted": isLight ? "#6b4a47" : "rgba(255, 255, 255, 0.72)",
+    "--mlyl-color": "#ffffff",
+    "--mlyl-shine": "#D4AF37",
+    "--mlyl-muted": "rgba(255, 255, 255, 0.72)",
   } as React.CSSProperties;
 
   return (
@@ -41,19 +41,19 @@ export function Loading3DIcon() {
         <div className="mlyl-glow" aria-hidden="true" />
 
         {/* Wordmark */}
-        <h2 className="mlyl-word" aria-hidden="true">MILLY</h2>
+        <h2 className="mlyl-word" aria-hidden="true">GARAGE</h2>
 
-        {/* STORE con líneas laterales (guiño al logo) */}
+        {/* ELITE con líneas laterales (guiño al logo) */}
         <div className="mlyl-sub" aria-hidden="true">
           <span className="mlyl-line mlyl-line-l" />
-          <span className="mlyl-store">STORE</span>
+          <span className="mlyl-store">ELITE</span>
           <span className="mlyl-line mlyl-line-r" />
         </div>
       </div>
 
       {/* Texto de carga */}
       <p className="mlyl-label">
-        Cargando productos de MillyStore
+        Cargando productos de Tiendas Garage Elite
         <span className="mlyl-dots" aria-hidden="true">
           <span>.</span>
           <span>.</span>

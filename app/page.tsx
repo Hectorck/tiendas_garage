@@ -14,17 +14,17 @@ export async function generateMetadata(): Promise<Metadata> {
     const hero = landing?.hero;
 
     return {
-      title: hero?.title || "MillyStore - Tu tienda online",
+      title: hero?.title || "Tiendas Garage Elite - Tu tienda online",
       description: hero?.subtitle || "Descubre los mejores productos en nuestra tienda online.",
       openGraph: {
-        title: hero?.title || "MillyStore",
+        title: hero?.title || "Tiendas Garage Elite",
         description: hero?.subtitle || "Descubre los mejores productos en nuestra tienda online.",
         images: hero?.image ? [hero.image] : [],
       },
     };
   } catch (error) {
     return {
-      title: "MillyStore - Tu tienda online",
+      title: "Tiendas Garage Elite - Tu tienda online",
       description: "Descubre los mejores productos en nuestra tienda online.",
     };
   }

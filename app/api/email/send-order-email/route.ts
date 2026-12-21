@@ -10,8 +10,8 @@ import { getSnapshotPricing } from "../../../lib/pricing";
  */
 
 function buildOrderEmailHTML(orden: any): string {
-  const siteName = process.env.SITE_NAME || "MillyStore";
-  const domain = process.env.NEXT_PUBLIC_DOMAIN || "https://www.millystore.com.ec";
+  const siteName = process.env.SITE_NAME || "Tiendas Garage Elite";
+  const domain = process.env.NEXT_PUBLIC_DOMAIN || "https://tiendasgarageelite.com";
 
   return `
 <!DOCTYPE html>
@@ -169,9 +169,9 @@ export async function POST(req: NextRequest) {
 
     const resend = new Resend(resendApiKey);
 
-    const emailFrom = process.env.EMAIL_FROM || "pedidos@millystore.com";
-    const emailReplyTo = process.env.EMAIL_REPLY_TO || "soporte@millystore.com";
-    const siteName = process.env.SITE_NAME || "MillyStore";
+    const emailFrom = process.env.EMAIL_FROM || "pedidos@tiendasgarageelite.com";
+    const emailReplyTo = process.env.EMAIL_REPLY_TO || "soporte@tiendasgarageelite.com";
+    const siteName = process.env.SITE_NAME || "Tiendas Garage Elite";
 
     // Enviar email con Resend
     const emailResponse = await resend.emails.send({

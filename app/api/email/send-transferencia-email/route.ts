@@ -18,7 +18,7 @@ function getProxyImageUrl(url: string): string {
 
 function buildTransferenciaEmailText(orden: any, tipo: "cliente" | "dueño", siteName: string): string {
   const isCliente = tipo === "cliente";
-  const domain = process.env.NEXT_PUBLIC_DOMAIN || "https://www.millystore.com.ec";
+  const domain = process.env.NEXT_PUBLIC_DOMAIN || "https://tiendasgarageelite.com";
 
   let text = `${siteName}\n`;
   text += `${isCliente ? "Confirmación de tu pedido" : "Nuevo pedido recibido"}\n\n`;
@@ -84,9 +84,9 @@ function buildTransferenciaEmailText(orden: any, tipo: "cliente" | "dueño", sit
 
 function buildTransferenciaEmailHTML(orden: any, tipo: "cliente" | "dueño"): string {
   const isCliente = tipo === "cliente";
-  const emailTo = isCliente ? orden.datosCliente?.email : process.env.OWNER_EMAIL || "dueño@millystore.com";
-  const siteName = process.env.SITE_NAME || "MillyStore";
-  const domain = process.env.NEXT_PUBLIC_DOMAIN || "https://www.millystore.com.ec";
+  const emailTo = isCliente ? orden.datosCliente?.email : process.env.OWNER_EMAIL || "dueño@tiendasgarageelite.com";
+  const siteName = process.env.SITE_NAME || "Tiendas Garage Elite";
+  const domain = process.env.NEXT_PUBLIC_DOMAIN || "https://tiendasgarageelite.com";
 
   return `
 <!DOCTYPE html>
@@ -319,7 +319,7 @@ export async function POST(req: NextRequest) {
 
     const email = tipo === "cliente"
       ? (orden.datosCliente?.email || orden.guestEmail || orden.userEmail)
-      : process.env.OWNER_EMAIL || "dueño@millystore.com";
+      : process.env.OWNER_EMAIL || "dueño@tiendasgarageelite.com";
 
     if (!email || typeof email !== "string" || email.trim() === "" ||
         !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
@@ -340,9 +340,9 @@ export async function POST(req: NextRequest) {
 
     const resend = new Resend(resendApiKey);
 
-    const emailFrom = process.env.EMAIL_FROM || "pedidos@millystore.com";
-    const emailReplyTo = process.env.EMAIL_REPLY_TO || "soporte@millystore.com";
-    const siteName = process.env.SITE_NAME || "MillyStore";
+    const emailFrom = process.env.EMAIL_FROM || "pedidos@tiendasgarageelite.com";
+    const emailReplyTo = process.env.EMAIL_REPLY_TO || "soporte@tiendasgarageelite.com";
+    const siteName = process.env.SITE_NAME || "Tiendas Garage Elite";
 
     const htmlContent = buildTransferenciaEmailHTML(orden, tipo);
 

@@ -82,8 +82,8 @@ function buildAprobacionEmailText(orden: any, tipo: "cliente" | "dueño", siteNa
 
 function buildAprobacionEmailHTML(orden: any, tipo: "cliente" | "dueño"): string {
   const isCliente = tipo === "cliente";
-  const siteName = process.env.SITE_NAME || "MillyStore";
-  const domain = process.env.NEXT_PUBLIC_DOMAIN || "https://www.millystore.com.ec";
+  const siteName = process.env.SITE_NAME || "Tiendas Garage Elite";
+  const domain = process.env.NEXT_PUBLIC_DOMAIN || "https://tiendasgarageelite.com";
 
   return `
 <!DOCTYPE html>
@@ -294,7 +294,7 @@ export async function POST(req: NextRequest) {
 
     const email = tipo === "cliente"
       ? (orden.datosCliente?.email || orden.guestEmail || orden.userEmail)
-      : process.env.OWNER_EMAIL || "dueño@millystore.com";
+      : process.env.OWNER_EMAIL || "dueño@tiendasgarageelite.com";
 
     if (!email || typeof email !== "string" || email.trim() === "" ||
         !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
@@ -315,9 +315,9 @@ export async function POST(req: NextRequest) {
 
     const resend = new Resend(resendApiKey);
 
-    const emailFrom = process.env.EMAIL_FROM || "pedidos@millystore.com";
-    const emailReplyTo = process.env.EMAIL_REPLY_TO || "soporte@millystore.com";
-    const siteName = process.env.SITE_NAME || "MillyStore";
+    const emailFrom = process.env.EMAIL_FROM || "pedidos@tiendasgarageelite.com";
+    const emailReplyTo = process.env.EMAIL_REPLY_TO || "soporte@tiendasgarageelite.com";
+    const siteName = process.env.SITE_NAME || "Tiendas Garage Elite";
 
     const emailResponse = await resend.emails.send({
       from: emailFrom,

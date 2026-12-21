@@ -73,7 +73,11 @@ export default function CartPage() {
 
   const calcularPrecioData = (p: any) => {
     const { basePrice, discount, hasDiscount, fakeOldPrice, finalPrice } = getSnapshotPricing(p);
-    return { basePrice, discount, hasDiscount, fakeOldPrice, finalPrice };
+    // Precio afiliado: si existe precioAfiliado, usarlo; si no, usar finalPrice
+    const precioAfiliado = p.precioAfiliado && Number(p.precioAfiliado) > 0 
+      ? Number(p.precioAfiliado) 
+      : finalPrice;
+    return { basePrice, discount, hasDiscount, fakeOldPrice, finalPrice, precioAfiliado };
   };
 
   useEffect(() => {
@@ -100,12 +104,18 @@ export default function CartPage() {
     loadCuentasBancarias();
   }, []);
 
-  const subtotal = carrito.reduce((sum, p) => {
+  const subtotalNormal = carrito.reduce((sum, p) => {
     const { finalPrice } = calcularPrecioData(p);
     return sum + finalPrice * (p.cantidad || 1);
   }, 0);
 
-  const total = subtotal;
+  const subtotalAfiliado = carrito.reduce((sum, p) => {
+    const { precioAfiliado } = calcularPrecioData(p);
+    return sum + precioAfiliado * (p.cantidad || 1);
+  }, 0);
+
+  const totalNormal = subtotalNormal;
+  const totalAfiliado = subtotalAfiliado;
 
   // Arma el texto de la variación seleccionada (talla/color legacy o variaciones dinámicas)
   const getVariationText = (p: any): string => {
@@ -153,10 +163,7 @@ export default function CartPage() {
     const headerMsg = "Hola, quiero comprar:";
     const footerMsg = "Quiero confirmar disponibilidad.";
 
-    // Para WhatsApp, solo incluir subtotal + envío
-    const totalWhatsApp = subtotal;
-
-    const message = `${headerMsg}\n\n${productosText}\n\nTotal: $${totalWhatsApp.toFixed(2)}\n\n${footerMsg}`;
+    const message = `${headerMsg}\n\n${productosText}\n\nTotal normal: $${totalNormal.toFixed(2)}\nTotal afiliado: $${totalAfiliado.toFixed(2)}\n\n${footerMsg}`;
     return encodeURIComponent(message);
   };
 
@@ -192,7 +199,7 @@ export default function CartPage() {
       // No fallar el proceso si falla el tracking de GA
     }
 
-    const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_PHONE || "593985840543";
+    const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_PHONE || "59389190077";
     const message = await generateWhatsAppMessage();
 
     // Detectar si es móvil para usar el protocolo nativo
@@ -306,8 +313,9 @@ export default function CartPage() {
               <div className="lg:col-span-2 space-y-3">
                 {carrito.map((p) => {
                   const itemKey = resolveCartItemKey(p);
-                  const { hasDiscount, fakeOldPrice, finalPrice, discount } = calcularPrecioData(p);
+                  const { hasDiscount, fakeOldPrice, finalPrice, discount, precioAfiliado } = calcularPrecioData(p);
                   const lineTotal = finalPrice * (p.cantidad || 1);
+                  const lineTotalAfiliado = precioAfiliado * (p.cantidad || 1);
                   const availableStock = resolveAvailableStock(p);
                   const personalizacionFields = resolvePersonalizacionFields(p);
 
@@ -379,6 +387,13 @@ export default function CartPage() {
                             </span>
                           )}
                         </div>
+                        {precioAfiliado < finalPrice && (
+                          <div className="flex items-center gap-1.5 mt-0.5 flex-wrap">
+                            <span className="text-xs text-[var(--primary)] font-semibold">
+                              Afiliado: ${precioAfiliado.toFixed(2)}
+                            </span>
+                          </div>
+                        )}
 
                         <div className="flex items-center gap-2 mt-2.5 flex-wrap">
                           <div className="flex items-center gap-1 bg-[var(--muted)] rounded-lg p-0.5">
@@ -402,9 +417,16 @@ export default function CartPage() {
                       </div>
 
                       <div className="flex flex-col items-end justify-between h-full gap-3 shrink-0">
-                        <span className="font-bold text-sm sm:text-base text-[var(--text)]">
-                          ${lineTotal.toFixed(2)}
-                        </span>
+                        <div className="text-right">
+                          <span className="font-bold text-sm sm:text-base text-[var(--text)] block">
+                            ${lineTotal.toFixed(2)}
+                          </span>
+                          {precioAfiliado < finalPrice && (
+                            <span className="text-xs text-[var(--primary)] font-semibold">
+                              Afiliado: ${lineTotalAfiliado.toFixed(2)}
+                            </span>
+                          )}
+                        </div>
                         <button
                           onClick={() => removeCarrito(itemKey)}
                           className="text-[var(--textSecondary)] hover:text-red-500 transition-colors"
@@ -435,13 +457,16 @@ export default function CartPage() {
                         <span>
                           Subtotal ({carrito.reduce((n, p) => n + (p.cantidad || 1), 0)} items)
                         </span>
-                        <span>${subtotal.toFixed(2)}</span>
+                        <span>${subtotalNormal.toFixed(2)}</span>
                       </div>
-
                     </div>
                     <div className="border-t border-[var(--border)] mt-3 pt-3 flex justify-between font-bold text-base">
-                      <span className="text-[var(--text)]">Total</span>
-                      <span className="text-[var(--text)]">${total.toFixed(2)}</span>
+                      <span className="text-[var(--text)]">Total normal</span>
+                      <span className="text-[var(--text)]">${totalNormal.toFixed(2)}</span>
+                    </div>
+                    <div className="flex justify-between font-bold text-base mt-1">
+                      <span className="text-[var(--primary)]">Total afiliado</span>
+                      <span className="text-[var(--primary)]">${totalAfiliado.toFixed(2)}</span>
                     </div>
                   </div>
 
@@ -453,14 +478,6 @@ export default function CartPage() {
                     >
                       <span className="material-icons-round text-base">chat</span>
                       Pedir con WhatsApp
-                    </button>
-                    <button
-                      onClick={handleTransferenciaClick}
-                      className="w-full flex items-center justify-center gap-2 py-3.5 px-6 bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-sm rounded-xl transition-colors shadow-md"
-                      title="Pagar por transferencia bancaria"
-                    >
-                      <span className="material-icons-round text-base">account_balance</span>
-                      Pagar por Transferencia
                     </button>
                   </div>
                 </div>
@@ -474,8 +491,8 @@ export default function CartPage() {
       {showTransferenciaModal && (
         <TransferenciaModal
           carrito={carrito}
-          subtotal={subtotal}
-          total={total}
+          subtotal={subtotalNormal}
+          total={totalNormal}
           onClose={() => setShowTransferenciaModal(false)}
           cuentasBancarias={cuentasBancarias}
           atributos={atributos}
