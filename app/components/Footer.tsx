@@ -70,8 +70,8 @@ const IconTruck = () => (
 
 const WHATSAPP_NUMBER = "59389190077"; // solo números, con código de país, sin '+' ni espacios
 const WHATSAPP_DISPLAY = "0989190077"; // como se muestra al usuario
-const INSTAGRAM_URL = "https://www.instagram.com/tiendasgarageelite/";
-const TIKTOK_URL = "https://www.tiktok.com/@tiendasgarageelite";
+const INSTAGRAM_URL = "https://www.instagram.com/tiendasgarage.elite/";
+const TIKTOK_URL = "https://www.tiktok.com/@tiendaselgarage";
 const DEV_INSTAGRAM_URL = "https://www.instagram.com/hector.cobena/";
 
 const socialLinks = [

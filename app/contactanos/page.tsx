@@ -592,24 +592,24 @@ const Contacto: React.FC = () => {
 
             <div style={{ marginTop: 4 }}>
               <a
-                href="https://www.instagram.com/tiendasgarageelite/"
+                href="https://www.instagram.com/tiendasgarage.elite/"
                 target="_blank"
                 rel="noreferrer"
                 className="ct-social-link"
               >
                 <span className="ct-social-platform">Instagram</span>
-                <span className="ct-social-handle">@tiendasgarageelite</span>
+                <span className="ct-social-handle">@tiendasgarage.elite</span>
                 <span className="ct-social-arrow">→</span>
               </a>
 
               <a
-                href="https://www.tiktok.com/@tiendasgarageelite"
+                href="https://www.tiktok.com/@tiendaselgarage"
                 target="_blank"
                 rel="noreferrer"
                 className="ct-social-link"
               >
                 <span className="ct-social-platform">TikTok</span>
-                <span className="ct-social-handle">@tiendasgarageelite</span>
+                <span className="ct-social-handle">@tiendaselgarage</span>
                 <span className="ct-social-arrow">→</span>
               </a>
             </div>
