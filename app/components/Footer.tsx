@@ -68,7 +68,7 @@ const IconTruck = () => (
 
 /* ---------------- Datos del negocio ---------------- */
 
-const WHATSAPP_NUMBER = "59389190077"; // solo números, con código de país, sin '+' ni espacios
+const WHATSAPP_NUMBER = "+59389190077"; // con código de país y signo '+' para evitar que iPhone lo interprete como SMS
 const WHATSAPP_DISPLAY = "0989190077"; // como se muestra al usuario
 const INSTAGRAM_URL = "https://www.instagram.com/tiendasgarage.elite/";
 const TIKTOK_URL = "https://www.tiktok.com/@tiendaselgarage";
