@@ -108,7 +108,7 @@ export default function LandingEditor() {
   const [previewDevice, setPreviewDevice] = useState<"desktop" | "mobile">(
     "desktop"
   );
-  const [previewTheme, setPreviewTheme] = useState<"light" | "dark">("light");
+  const previewTheme = "dark" as const;
   const [activeHeroIndex, setActiveHeroIndex] = useState<Record<string, number>>({});
   const [editingPositionsSection, setEditingPositionsSection] = useState<string | null>(null);
   const [showPreviewModal, setShowPreviewModal] = useState(false);
@@ -508,10 +508,10 @@ export default function LandingEditor() {
       }
 
       const deviceKey = previewDevice || "desktop";
-      const themeKey = previewTheme || "light";
+      const themeKey = "dark";
 
       const currentDeviceStyle = (currentStyle as any)?.[deviceKey] || {};
-      const currentThemeStyle = currentDeviceStyle[themeKey] || {};
+      const currentThemeStyle = currentDeviceStyle.dark || currentDeviceStyle.light || {};
 
       const newThemeStyle = {
         ...currentThemeStyle,
@@ -699,10 +699,10 @@ export default function LandingEditor() {
       }
 
       const deviceKey = previewDevice || "desktop";
-      const themeKey = previewTheme || "light";
+      const themeKey = "dark";
 
       const currentDeviceStyle = (currentStyle as any)?.[deviceKey] || {};
-      const currentThemeStyle = currentDeviceStyle[themeKey] || {};
+      const currentThemeStyle = currentDeviceStyle.dark || currentDeviceStyle.light || {};
 
       const newThemeStyle = {
         ...currentThemeStyle,
@@ -1399,7 +1399,7 @@ export default function LandingEditor() {
     return Math.max(0, Math.min(storedIndex, itemCount - 1));
   }, [activeHeroIndex]);
 
-  const buildHeroPreviewProps = useCallback((section: any, previewDeviceValue: "desktop" | "mobile", previewThemeValue: "light" | "dark" = "light") => {
+  const buildHeroPreviewProps = useCallback((section: any, previewDeviceValue: "desktop" | "mobile", previewThemeValue: "light" | "dark" = "dark") => {
     const sectionProps = section.props || {};
     const { items: _ignoredItems, ...baseProps } = sectionProps;
     const heroItems = Array.isArray(sectionProps.items) ? sectionProps.items : [];
@@ -4139,12 +4139,8 @@ export default function LandingEditor() {
                                         }`}>
                                           {previewDevice === "desktop" ? "Laptop" : "Móvil"}
                                         </span>
-                                        <span className={`px-1.5 py-0.5 rounded text-[10px] font-medium ${
-                                          previewTheme === "light"
-                                            ? "bg-amber-100 text-amber-700"
-                                            : "bg-indigo-100 text-indigo-700"
-                                        }`}>
-                                          {previewTheme === "light" ? "Claro" : "Oscuro"}
+                                        <span className={`px-1.5 py-0.5 rounded text-[10px] font-medium bg-indigo-100 text-indigo-700`}>
+                                          Oscuro
                                         </span>
                                       </span>
                                     </h4>
@@ -4246,34 +4242,6 @@ export default function LandingEditor() {
                                       >
                                         <span className="material-icons-round inline text-[14px] mr-1">smartphone</span>
                                         Mobile
-                                      </button>
-                                    </div>
-
-                                    {/* Selector de tema */}
-                                    <div className="flex gap-2 px-4">
-                                      <button
-                                        type="button"
-                                        className={`px-3 py-1.5 rounded-full border text-xs font-medium transition-all ${
-                                          previewTheme === "light"
-                                            ? "bg-amber-100 text-amber-700 border-amber-300 shadow-sm"
-                                            : "bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200"
-                                        }`}
-                                        onClick={() => setPreviewTheme("light")}
-                                      >
-                                        <span className="material-icons-round inline text-[14px] mr-1">light_mode</span>
-                                        Claro
-                                      </button>
-                                      <button
-                                        type="button"
-                                        className={`px-3 py-1.5 rounded-full border text-xs font-medium transition-all ${
-                                          previewTheme === "dark"
-                                            ? "bg-indigo-100 text-indigo-700 border-indigo-300 shadow-sm"
-                                            : "bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200"
-                                        }`}
-                                        onClick={() => setPreviewTheme("dark")}
-                                      >
-                                        <span className="material-icons-round inline text-[14px] mr-1">dark_mode</span>
-                                        Oscuro
                                       </button>
                                     </div>
 
@@ -4435,36 +4403,6 @@ export default function LandingEditor() {
                   smartphone
                 </span>
                 M+�vil
-              </button>
-            </div>
-            <div className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-1 py-0.5 text-xs ml-2">
-              <button
-                type="button"
-                className={`flex items-center gap-1 px-2 py-1 rounded-full ${
-                  previewTheme === "light"
-                    ? "bg-amber-50 text-amber-700 shadow-sm"
-                    : "text-slate-500"
-                }`}
-                onClick={() => setPreviewTheme("light")}
-              >
-                <span className="material-icons-round text-[16px]">
-                  light_mode
-                </span>
-                Claro
-              </button>
-              <button
-                type="button"
-                className={`flex items-center gap-1 px-2 py-1 rounded-full ${
-                  previewTheme === "dark"
-                    ? "bg-indigo-50 text-indigo-700 shadow-sm"
-                    : "text-slate-500"
-                }`}
-                onClick={() => setPreviewTheme("dark")}
-              >
-                <span className="material-icons-round text-[16px]">
-                  dark_mode
-                </span>
-                Oscuro
               </button>
             </div>
           </div>
