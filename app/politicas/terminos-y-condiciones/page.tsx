@@ -462,7 +462,7 @@ const TerminosCondiciones: React.FC = () => {
                     <p className="tc-contact-desc">
                       Dudas sobre estos términos o para iniciar un cambio / garantía.
                     </p>
-                    <a href="https://wa.me/59389190077" target="_blank" rel="noreferrer" className="tc-btn">
+                    <a href="https://wa.me/593989190077" target="_blank" rel="noreferrer" className="tc-btn">
                       0985840543
                     </a>
                   </div>

@@ -460,7 +460,7 @@ const PoliticaPrivacidad: React.FC = () => {
                     <p className="pp-contact-desc">
                       Escríbenos para cualquier consulta sobre privacidad o ejercer tus derechos ARCO.
                     </p>
-                    <a href="https://wa.me/59389190077" target="_blank" rel="noreferrer" className="pp-btn">
+                    <a href="https://wa.me/593989190077" target="_blank" rel="noreferrer" className="pp-btn">
                       0985840543
                     </a>
                   </div>

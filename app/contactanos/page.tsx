@@ -516,7 +516,7 @@ const Contacto: React.FC = () => {
 
           {/* WHATSAPP — featured */}
           <a
-            href="https://wa.me/59389190077"
+            href="https://wa.me/593989190077"
             target="_blank"
             rel="noreferrer"
             className="ct-card ct-card-wa"

@@ -526,7 +526,7 @@ const PoliticasEnvio: React.FC = () => {
                     <p className="env-contact-desc">
                       Consultas sobre tu envío — escríbenos con tu número de pedido.
                     </p>
-                    <a href="https://wa.me/59389190077" target="_blank" rel="noreferrer" className="env-btn">
+                    <a href="https://wa.me/593989190077" target="_blank" rel="noreferrer" className="env-btn">
                       0989190077
                     </a>
                   </div>

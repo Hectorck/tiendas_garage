@@ -199,7 +199,7 @@ export default function CartPage() {
       // No fallar el proceso si falla el tracking de GA
     }
 
-    const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_PHONE || "59389190077";
+    const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_PHONE || "593989190077";
     const message = await generateWhatsAppMessage();
 
     // Detectar si es móvil para usar el protocolo nativo
