@@ -118,7 +118,7 @@ const Footer: React.FC = React.memo(() => {
           {/* CTA de Afiliación */}
           <div className={styles.ftAffiliateCta}>
             <a
-              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Quiero afiliarme, ayudame con los pasos")}`}
+              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Quiero afiliarme gratis, ayudame con los pasos")}`}
               target="_blank"
               rel="noreferrer"
               className={styles.ftAffiliateButton}

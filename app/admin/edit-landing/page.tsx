@@ -2921,7 +2921,13 @@ export default function LandingEditor() {
                                                 // Asegura que currentFieldStyle sea plano (no responsive)
                                                 let currentFieldStyle = (section.fieldStyles && (section.fieldStyles as any).itemTitle) || {};
                                                 if (currentFieldStyle && (currentFieldStyle.desktop !== undefined)) {
-                                                  currentFieldStyle = currentFieldStyle[previewDevice] || currentFieldStyle.desktop || {};
+                                                  const deviceStyle = currentFieldStyle[previewDevice] || currentFieldStyle.desktop || {};
+                                                  // También resolver nivel de tema
+                                                  if (deviceStyle.light !== undefined || deviceStyle.dark !== undefined) {
+                                                    currentFieldStyle = deviceStyle[previewTheme] || deviceStyle.light || {};
+                                                  } else {
+                                                    currentFieldStyle = deviceStyle;
+                                                  }
                                                 }
                                                 // Normaliza valores
                                                 const fontWeightActive = currentFieldStyle.fontWeight === "bold";

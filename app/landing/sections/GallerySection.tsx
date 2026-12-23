@@ -39,6 +39,14 @@ export default function GallerySection({
 
   const paddingTop = styles?.paddingTop || (typeof window !== "undefined" && window.innerWidth < 768 ? "1rem" : "3rem");
   const paddingBottom = styles?.paddingBottom || (typeof window !== "undefined" && window.innerWidth < 768 ? "1rem" : "3rem");
+  const backgroundColor = styles?.backgroundColor || "var(--bg)";
+  const textColor = styles?.textColor || "var(--text)";
+  const borderRadius = styles?.borderRadius || "0";
+  const cardBackgroundColor = styles?.cardBackgroundColor || "#ffffff";
+  const cardBorderColor = styles?.cardBorderColor || "var(--border, #CEC1A8)";
+  const cardBorderRadius = styles?.cardBorderRadius || "0";
+  const itemTitleColor = styles?.itemTitleColor || "var(--text, #584738)";
+  const itemTitleFontSize = styles?.itemTitleFontSize || "";
 
   const galleryItems = (
     items && items.length
@@ -129,7 +137,7 @@ export default function GallerySection({
 
   return (
     <section
-      style={{ paddingTop, paddingBottom, background: "var(--bg)" }}
+      style={{ paddingTop, paddingBottom, background: backgroundColor, borderRadius }}
       className="w-full py-3 flex flex-col items-center m-0"
     >
       {/* ── Título ── */}
@@ -137,7 +145,7 @@ export default function GallerySection({
         <div className="mb-6 text-center">
           <h2
             className="section-title"
-            style={titleStyle.color ? titleStyle : { color: "var(--text)" }}
+            style={titleStyle.color ? titleStyle : { color: textColor }}
           >
             {title}
           </h2>
@@ -165,9 +173,9 @@ export default function GallerySection({
               hover:scale-110 active:scale-95
             "
             style={{
-              background: "var(--card)",
-              borderColor: "var(--border)",
-              color: "var(--text)",
+              background: cardBackgroundColor,
+              borderColor: cardBorderColor,
+              color: textColor,
             }}
           >
             <span className="material-icons-round" style={{ fontSize: 20 }}>chevron_left</span>
@@ -187,9 +195,9 @@ export default function GallerySection({
               hover:scale-110 active:scale-95
             "
             style={{
-              background: "var(--card)",
-              borderColor: "var(--border)",
-              color: "var(--text)",
+              background: cardBackgroundColor,
+              borderColor: cardBorderColor,
+              color: textColor,
             }}
           >
             <span className="material-icons-round" style={{ fontSize: 20 }}>chevron_right</span>
@@ -213,6 +221,11 @@ export default function GallerySection({
               item={item}
               index={idx}
               titleStyle={itemTitleStyle}
+              cardBackgroundColor={cardBackgroundColor}
+              cardBorderColor={cardBorderColor}
+              cardBorderRadius={cardBorderRadius}
+              itemTitleColor={itemTitleColor}
+              itemTitleFontSize={itemTitleFontSize}
             />
           ))}
         </div>
@@ -265,10 +278,20 @@ const GalleryCard = React.memo(function GalleryCard({
   item,
   index,
   titleStyle,
+  cardBackgroundColor = "#ffffff",
+  cardBorderColor = "var(--border, #CEC1A8)",
+  cardBorderRadius = "0",
+  itemTitleColor = "var(--text, #584738)",
+  itemTitleFontSize = "",
 }: {
   item: { title?: string; image?: string };
   index: number;
   titleStyle?: React.CSSProperties;
+  cardBackgroundColor?: string;
+  cardBorderColor?: string;
+  cardBorderRadius?: string;
+  itemTitleColor?: string;
+  itemTitleFontSize?: string;
 }) {
   const [hovered, setHovered] = useState(false);
 
@@ -285,11 +308,12 @@ const GalleryCard = React.memo(function GalleryCard({
     >
       {/* Imagen */}
       <div
-        className="w-full relative overflow-hidden  transition-all duration-300"
+        className="w-full relative overflow-hidden border transition-all duration-300"
         style={{
           aspectRatio: "1 / 1",
-          background: "#ffffff",
-          borderColor: hovered ? "var(--accent, #AAA396)" : "var(--border, #CEC1A8)",
+          background: cardBackgroundColor,
+          borderColor: hovered ? "var(--accent, #AAA396)" : cardBorderColor,
+          borderRadius: cardBorderRadius,
           boxShadow: hovered
             ? "0 8px 32px 0 rgba(88,71,56,0.18)"
             : "0 1px 4px 0 rgba(88,71,56,0.08)",
@@ -336,7 +360,8 @@ const GalleryCard = React.memo(function GalleryCard({
           className="mt-3 text-center text-xs sm:text-sm font-semibold leading-tight transition-colors duration-200 px-1"
           style={{
             ...(titleStyle || {}),
-            color: hovered ? "var(--accent, #AAA396)" : (titleStyle?.color || "var(--text, #584738)"),
+            color: hovered ? "var(--accent, #AAA396)" : (titleStyle?.color || itemTitleColor),
+            fontSize: itemTitleFontSize || undefined,
           }}
         >
           {item.title}

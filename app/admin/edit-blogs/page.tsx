@@ -465,7 +465,7 @@ export default function AdminEditBlogsPage() {
 												type="text"
 												value={editingBlog.title || ""}
 												onChange={(e) => updateEditingField("title", e.target.value)}
-												className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+												className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-sm"
 												placeholder="Ej. Novedades en tecnología para este mes"
 											/>
 										</div>
@@ -499,7 +499,7 @@ export default function AdminEditBlogsPage() {
 										<textarea
 											value={editingBlog.description || ""}
 											onChange={(e) => updateEditingField("description", e.target.value)}
-											className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm min-h-[60px]"
+											className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-sm min-h-[60px]"
 											placeholder="Resumen breve del contenido del blog."
 										/>
 									</div>
@@ -598,7 +598,7 @@ export default function AdminEditBlogsPage() {
 														<div className="space-y-2">
 															<input
 																type="text"
-																className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+																className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-sm"
 																value={block.text}
 																onChange={(e) =>
 																	updateBlock(index, (b) => ({
@@ -624,7 +624,7 @@ export default function AdminEditBlogsPage() {
 																	<label className="block mb-1">Tamaño</label>
 																	<input
 																		type="text"
-																		className="w-full px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900"
+																		className="w-full px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100"
 																		placeholder="p.ej. 18px"
 																		value={block.style?.fontSize || ""}
 																		onChange={(e) =>
@@ -635,7 +635,7 @@ export default function AdminEditBlogsPage() {
 																<div>
 																	<label className="block mb-1">Peso</label>
 																	<select
-																		className="w-full px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900"
+																		className="w-full px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100"
 																		value={block.style?.fontWeight || "bold"}
 																		onChange={(e) =>
 																			updateBlockStyle(
@@ -652,7 +652,7 @@ export default function AdminEditBlogsPage() {
 																<div>
 																	<label className="block mb-1">Decoración</label>
 																	<select
-																		className="w-full px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900"
+																		className="w-full px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100"
 																		value={block.style?.textDecoration || "none"}
 																		onChange={(e) =>
 																			updateBlockStyle(
@@ -673,7 +673,7 @@ export default function AdminEditBlogsPage() {
 													{block.type === "paragraph" && (
 														<div className="space-y-2">
 															<textarea
-																className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm min-h-[90px]"
+																className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-sm min-h-[90px]"
 																value={block.text}
 																onChange={(e) =>
 																	updateBlock(index, (b) => ({
@@ -699,7 +699,7 @@ export default function AdminEditBlogsPage() {
 																	<label className="block mb-1">Tamaño</label>
 																	<input
 																		type="text"
-																		className="w-full px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900"
+																		className="w-full px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100"
 																		placeholder="p.ej. 14px"
 																		value={block.style?.fontSize || ""}
 																		onChange={(e) =>
@@ -711,7 +711,7 @@ export default function AdminEditBlogsPage() {
 																	<label className="block mb-1">Interlineado (padding vertical)</label>
 																	<input
 																		type="text"
-																		className="w-full px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900"
+																		className="w-full px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100"
 																		placeholder="p.ej. 4px"
 																		value={block.style?.paddingBlock || ""}
 																		onChange={(e) =>
@@ -723,7 +723,7 @@ export default function AdminEditBlogsPage() {
 																	<label className="block mb-1">Fondo</label>
 																	<input
 																		type="text"
-																		className="w-full px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900"
+																		className="w-full px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100"
 																		placeholder="p.ej. #f3f4f6"
 																		value={block.style?.backgroundColor || ""}
 																		onChange={(e) =>
@@ -748,7 +748,7 @@ export default function AdminEditBlogsPage() {
 																	</label>
 																	<input
 																		type="text"
-																		className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+																		className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-sm"
 																		value={block.url}
 																		onChange={(e) =>
 																			updateBlock(index, (b) => ({
@@ -781,7 +781,7 @@ export default function AdminEditBlogsPage() {
 																			<label className="block mb-1">Radio de borde</label>
 																			<input
 																				type="text"
-																				className="w-full px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900"
+																				className="w-full px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100"
 																				placeholder="p.ej. 16px"
 																				value={block.style?.borderRadius || ""}
 																				onChange={(e) =>
@@ -797,7 +797,7 @@ export default function AdminEditBlogsPage() {
 																			<label className="block mb-1">Padding</label>
 																			<input
 																				type="text"
-																				className="w-full px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900"
+																				className="w-full px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100"
 																				placeholder="p.ej. 8px"
 																				value={block.style?.paddingBlock || ""}
 																				onChange={(e) =>
@@ -818,7 +818,7 @@ export default function AdminEditBlogsPage() {
 																	</label>
 																	<input
 																		type="text"
-																		className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"
+																		className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-sm"
 																		value={block.alt || ""}
 																		onChange={(e) =>
 																			updateBlock(index, (b) => ({
@@ -831,7 +831,7 @@ export default function AdminEditBlogsPage() {
 																		Leyenda (se muestra debajo de la imagen)
 																	</label>
 																	<textarea
-																		className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm min-h-[60px]"
+																		className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-sm min-h-[60px]"
 																		value={block.caption || ""}
 																		onChange={(e) =>
 																			updateBlock(index, (b) => ({
