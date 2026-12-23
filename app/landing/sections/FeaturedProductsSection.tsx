@@ -334,9 +334,9 @@ export default function FeaturedProductsSection({
                 disabled={currentIndex === 0}
                 className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 z-10 w-10 h-10 rounded-full flex items-center justify-center transition-all disabled:opacity-30 disabled:cursor-not-allowed hover:scale-110"
                 style={{
-                  background: "var(--card)",
-                  border: "1px solid var(--border)",
-                  color: "var(--text)",
+                  background: "#000000",
+                  border: "1px solid #000000",
+                  color: "#D4AF37",
                   boxShadow: "0 4px 12px rgba(0,0,0,0.15)"
                 }}
               >
@@ -347,9 +347,9 @@ export default function FeaturedProductsSection({
                 disabled={currentIndex >= maxIndex}
                 className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 z-10 w-10 h-10 rounded-full flex items-center justify-center transition-all disabled:opacity-30 disabled:cursor-not-allowed hover:scale-110"
                 style={{
-                  background: "var(--card)",
-                  border: "1px solid var(--border)",
-                  color: "var(--text)",
+                  background: "#000000",
+                  border: "1px solid #000000",
+                  color: "#D4AF37",
                   boxShadow: "0 4px 12px rgba(0,0,0,0.15)"
                 }}
               >

@@ -19,7 +19,7 @@ export type GallerySectionProps = {
 
 // Cuántas columnas mostrar según breakpoint
 function getColumns(width: number, total: number): number {
-  if (width < 640) return 2;
+  if (width < 640) return 1;
   if (width < 1024) return 3;
   return Math.min(4, total); // máximo 4 en desktop
 }
@@ -173,9 +173,9 @@ export default function GallerySection({
               hover:scale-110 active:scale-95
             "
             style={{
-              background: cardBackgroundColor,
-              borderColor: cardBorderColor,
-              color: textColor,
+              background: "#000000",
+              borderColor: "#000000",
+              color: "#D4AF37",
             }}
           >
             <span className="material-icons-round" style={{ fontSize: 20 }}>chevron_left</span>
@@ -195,9 +195,9 @@ export default function GallerySection({
               hover:scale-110 active:scale-95
             "
             style={{
-              background: cardBackgroundColor,
-              borderColor: cardBorderColor,
-              color: textColor,
+              background: "#000000",
+              borderColor: "#000000",
+              color: "#D4AF37",
             }}
           >
             <span className="material-icons-round" style={{ fontSize: 20 }}>chevron_right</span>
@@ -311,7 +311,7 @@ const GalleryCard = React.memo(function GalleryCard({
         className="w-full relative overflow-hidden border transition-all duration-300"
         style={{
           aspectRatio: "1 / 1",
-          background: cardBackgroundColor,
+          background: "#000000",
           borderColor: hovered ? "var(--accent, #AAA396)" : cardBorderColor,
           borderRadius: cardBorderRadius,
           boxShadow: hovered
